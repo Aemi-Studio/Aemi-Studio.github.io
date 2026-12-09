@@ -79,18 +79,18 @@ enum StudioTheme {
                 .rule(.class(StudioClasses.lede)) {
                     .color(.var(ThemeVars.muted))
                         .maxWidth(.em(34))
-                        .marginBlockEnd(.var(ThemeVars.space6))
+                        .margin(.blockEnd, .var(ThemeVars.space6))
                 }
                 .rule(.class(StudioClasses.appRow)) {
                     .position(.relative)
                         .display(.grid)
                         .gridTemplateColumns(.length(.rem(3.25)), .length(.fr(1)), .length(.auto))
-                        .columnGap(.var(ThemeVars.space4))
+                        .gap(.column, .var(ThemeVars.space4))
                         .alignItems(.center)
-                        .paddingBlock(.rem(0.65))
-                        .firstChild { .paddingBlockStart(.zero) }
+                        .padding(.block, .rem(0.65))
+                        .firstChild { .padding(.blockStart, .zero) }
                         .adjacentSibling(.class(StudioClasses.appRow)) {
-                            .borderBlockStart(.px(1), .solid, .var(ThemeVars.rule))
+                            .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
                         }
                         .descendant(.element("img")) {
                             CSSRuleItem.width(.rem(3.25)).height(.rem(3.25))
@@ -120,8 +120,8 @@ enum StudioTheme {
                     CSSRuleItem.alignItems(.center)
                         .descendant(.element("img")) { iconShadow(y: 2, blur: 6, alpha: "0.1") }
                         .descendant(.element("h1")) { displayHeading(lineHeight: 1) }
-                        .descendant(.element("p")) { .color(.var(ThemeVars.muted)).marginBlockStart(.rem(0.25)) }
-                        .adjacentSibling(.element("p")) { .marginBlockStart(.var(ThemeVars.space5)) }
+                        .descendant(.element("p")) { .color(.var(ThemeVars.muted)).margin(.blockStart, .rem(0.25)) }
+                        .adjacentSibling(.element("p")) { .margin(.blockStart, .var(ThemeVars.space5)) }
                 }
                 .rule(.class(StudioClasses.appTitleRow)) {
                     flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space3)
@@ -151,8 +151,8 @@ enum StudioTheme {
                         inlineAccentLink
                     }
                 }
-                .rule(.class(StudioClasses.appPartner)) { .marginBlockStart(.var(ThemeVars.space2)) }
-                .rule(.class(StudioClasses.sectionNote)) { .marginBlockStart(.var(ThemeVars.space3)) }
+                .rule(.class(StudioClasses.appPartner)) { .margin(.blockStart, .var(ThemeVars.space2)) }
+                .rule(.class(StudioClasses.sectionNote)) { .margin(.blockStart, .var(ThemeVars.space3)) }
                 .rule(.class(StudioClasses.buttons)) {
                     flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space2)
                     CSSRuleItem.alignItems(.center).marginBlock(.var(ThemeVars.space4), .var(ThemeVars.space6))
@@ -194,19 +194,19 @@ enum StudioTheme {
                         .gap(.var(ThemeVars.space3))
                         .alignItems(.center)
                         .textDecoration(.none)
-                        .minBlockSize(.px(44))
+                        .minSize(.block, .px(44))
                         .descendant(.element("strong")) { hoverRevealUnderline }
                         .hover { .descendant(.element("strong")) { .textDecorationColor(.var(ThemeVars.faint)) } }
                         .descendant(.element("img")) { .width(.rem(2.5)).height(.rem(2.5)).borderRadius(.percent(50)) }
                 }
                 .rule(.class(StudioClasses.footnotes)) {
-                    .marginBlockStart(.var(ThemeVars.space7))
-                        .paddingBlockStart(.var(ThemeVars.space3))
-                        .borderBlockStart(.px(1), .solid, .var(ThemeVars.rule))
+                    .margin(.blockStart, .var(ThemeVars.space7))
+                        .padding(.blockStart, .var(ThemeVars.space3))
+                        .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
                 }
                 .rule(.class(StudioClasses.studioFooter)) {
                     flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space4)
-                    CSSRuleItem.marginBlockStart(.var(ThemeVars.space7))
+                    CSSRuleItem.margin(.blockStart, .var(ThemeVars.space7))
                         .fontSize(.rem(0.8125))
                         .color(.var(ThemeVars.muted))
                         .descendant(.element("a")) {
@@ -214,13 +214,13 @@ enum StudioTheme {
                                 .transition("color", .ms(140), .ease)
                                 .hover { .color(.var(ThemeVars.fg)) }
                         }
-                        .child(.element("span").lastChild) { .marginInlineStart(.auto) }
+                        .child(.element("span").lastChild) { .margin(.inlineStart, .auto) }
                 }
                 .rule(.class(StudioClasses.privacyBig)) { displayHeading(lineHeight: 1.1, weight: .medium) }
                 .rule(.class(StudioClasses.privacyDl)) {
                     .gridTemplateColumns(.length(.rem(7.5)), .length(.fr(1)))
                         .gap(.var(ThemeVars.space3), .var(ThemeVars.space5))
-                        .marginBlockStart(.var(ThemeVars.space6))
+                        .margin(.blockStart, .var(ThemeVars.space6))
                         .descendant(.element("dt")) { .color(.var(ThemeVars.muted)) }
                 }
                 .rule(.class(StudioClasses.sym), preserved: true) {
@@ -228,7 +228,7 @@ enum StudioTheme {
                         .height(.em(0.76))
                         .width(.auto)
                         .verticalAlign(.em(-0.06))
-                        .marginInlineStart(.em(0.22))
+                        .margin(.inlineStart, .em(0.22))
                         .flexNone()
                 }
                 .rule(.class(StudioClasses.visuallyHidden)) {

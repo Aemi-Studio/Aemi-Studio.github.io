@@ -1,5 +1,5 @@
 {
-  "originHash" : "9e9c5913d9fa40ed4daa4321c781bc6055a7a4b3c1e54d4325b0201c358d75fa",
+  "originHash" : "88b80bf8d4ea18532aeb17b25333c3cff81dbb97fe0f60176d64ceaba18bdc94",
   "pins" : [
     {
       "identity" : "aemi",
@@ -16,7 +16,7 @@
       "location" : "https://github.com/g-cqd/AemiCSS.git",
       "state" : {
         "branch" : "main",
-        "revision" : "cedf855ddb1296a9c67f83938022c5d3bac3f902"
+        "revision" : "5bbfb45b2f62231e6a4bcc81d1545f8aa80c959e"
       }
     },
     {
@@ -97,7 +97,7 @@
       "location" : "https://github.com/g-cqd/Esperluette.git",
       "state" : {
         "branch" : "main",
-        "revision" : "29465bc7fb7ec3a428497830a43fabb08d09d709"
+        "revision" : "cae968fe31b1d8b31d07cbb97e38bf374aacb88e"
       }
     },
     {
@@ -123,8 +123,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/apple/swift-certificates.git",
       "state" : {
-        "revision" : "ac5e08be49ab662815859ef1029b757fa857ae2c",
-        "version" : "1.21.2"
+        "revision" : "64101f4859486cba9480e325a1faeac9343a1300",
+        "version" : "1.22.0"
       }
     },
     {

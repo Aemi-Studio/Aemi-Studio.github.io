@@ -4,6 +4,12 @@ enum StudioTouchStyles {
     private static let touchQuery = CSSMediaQuery.screen && .pointerCoarse || (.screen && .maxWidth(.rem(40)))
     private static let narrowHeadQuery = CSSMediaQuery.screen && .maxWidth(.rem(32))
 
+    private static let touchInlineLink: CSSRuleItem =
+        CSSRuleItem.display(.inlineFlex)
+        .alignItems(.center)
+        .minSize(.block, .px(44))
+        .margin(.block, .px(-10))
+
     static let sheet = AemiCSS.StyleSheet {
         .layer(.touch) {
             .media(touchQuery) {
@@ -11,35 +17,27 @@ enum StudioTouchStyles {
                     .rule(.class(ThemeClasses.masthead)) {
                         .alignItems(.center)
                             .flexWrap(.wrap)
-                            .columnGap(.var(ThemeVars.space3))
-                            .rowGap(.rem(0.25))
+                            .gap(.column, .var(ThemeVars.space3))
+                            .gap(.row, .rem(0.25))
                     }
-                    .rule(.class(StudioClasses.wordmark)) {
-                        .display(.inlineFlex)
-                            .alignItems(.center)
-                            .minBlockSize(.px(44))
-                            .marginBlock(.px(-10))
-                    }
+                    .rule(.class(StudioClasses.wordmark)) { touchInlineLink }
                     .rule(.element("nav")) {
                         .gap(.zero)
                             .flexWrap(.wrap)
-                            .marginInline(.rem(-0.45))
+                            .margin(.inline, .rem(-0.45))
                             .descendant(.element("a")) {
-                                .display(.inlineFlex)
-                                    .alignItems(.center)
-                                    .justifyContent(.center)
-                                    .minBlockSize(.px(44))
-                                    .minInlineSize(.px(44))
-                                    .paddingInline(.rem(0.45))
-                                    .marginBlock(.px(-10))
+                                touchInlineLink
+                                CSSRuleItem.justifyContent(.center)
+                                    .minSize(.inline, .px(44))
+                                    .padding(.inline, .rem(0.45))
                                     .whiteSpace(.nowrap)
                             }
                     }
                     .rule(.class(StudioClasses.appRow)) {
-                        .minBlockSize(.px(44))
+                        .minSize(.block, .px(44))
                             .gridTemplateColumns(.length(.rem(2.75)), .minmax(.zero, .fr(1)), .length(.auto))
-                            .columnGap(.var(ThemeVars.space3))
-                            .paddingBlock(.rem(0.7))
+                            .gap(.column, .var(ThemeVars.space3))
+                            .padding(.block, .rem(0.7))
                             .descendant(.element("img")) { .width(.rem(2.75)).height(.rem(2.75)) }
                     }
                     .rule(.class(StudioClasses.appTitle).after) {
@@ -48,12 +46,9 @@ enum StudioTouchStyles {
                             .inset(.zero)
                     }
                     .rule(.class(StudioClasses.appStatus)) {
-                        .display(.inlineFlex)
-                            .alignItems(.center)
-                            .minBlockSize(.px(44))
-                            .paddingInline(.rem(0.45))
-                            .marginBlock(.px(-10))
-                            .marginInlineEnd(.rem(-0.45))
+                        touchInlineLink
+                        CSSRuleItem.padding(.inline, .rem(0.45))
+                            .margin(.inlineEnd, .rem(-0.45))
                     }
                     .rule(
                         .class(StudioClasses.shots) >> .element("img"),
@@ -64,16 +59,13 @@ enum StudioTouchStyles {
                     .rule(.class(StudioClasses.studioFooter)) {
                         .gap(.zero, .var(ThemeVars.space3))
                             .descendant(.element("a")) {
-                                .display(.inlineFlex)
-                                    .alignItems(.center)
-                                    .minBlockSize(.px(44))
-                                    .minInlineSize(.px(44))
-                                    .marginBlock(.px(-10))
+                                touchInlineLink
+                                CSSRuleItem.minSize(.inline, .px(44))
                             }
                     }
                     .rule(.class(StudioClasses.privacyDl)) {
                         .gridTemplateColumns(.length(.fr(1)))
-                            .rowGap(.rem(0.25))
+                            .gap(.row, .rem(0.25))
                     }
             }
             .media(narrowHeadQuery) {
