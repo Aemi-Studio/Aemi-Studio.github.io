@@ -45,26 +45,6 @@ enum StudioTheme {
         ThemeStyleSheet.base + overrides + hoverTaxonomySheet + StudioTouchStyles.sheet
     }
 
-    private static var hoverTaxonomySheet: AemiCSS.StyleSheet {
-        ThemeStyleSheet.squirclePillRules(
-            for: [
-                .compound([.element("a"), .class(StudioClasses.appStatus)]),
-                .class(StudioClasses.sectionNote) >> .element("a")
-            ],
-            in: .overrides
-        )
-            + ThemeStyleSheet.prosePillRules(
-                for: [
-                    .class(StudioClasses.lede) >> .element("a"),
-                    .class(StudioClasses.appPartner) >> .element("a"),
-                    .class(StudioClasses.footnotes) >> .element("a"),
-                    .element("dd") >> .element("a"),
-                    (.element("main") > .element("p")) >> .element("a")
-                ],
-                in: .overrides
-            )
-    }
-
     private static var overrides: AemiCSS.StyleSheet {
         AemiCSS.StyleSheet {
             .fontFace(family: "Inter Display Web", url: "/assets/fonts/InterDisplay-Bold.woff2", weight: .bold)
@@ -111,7 +91,12 @@ enum StudioTheme {
                             .media(.raw("(hover:hover) and (pointer:fine)")) {
                                 .padding(.inline, .rem(0.65)).margin(.inline, .rem(-0.65))
                             }
-                            .firstChild { .padding(.blockStart, .rem(0.4)) }
+                            .firstChild {
+                                .padding(.blockStart, .zero)
+                                    .media(.raw("(hover:hover) and (pointer:fine)")) {
+                                        .padding(.blockStart, .rem(0.4)).margin(.blockStart, .rem(-0.4))
+                                    }
+                            }
                             .adjacentSibling(.class(StudioClasses.appRow)) {
                                 .before {
                                     .content(.string(""))
@@ -119,8 +104,13 @@ enum StudioTheme {
                                         .inset(.blockStart, .px(0))
                                         .inset(.inline, .zero)
                                         .height(.px(1))
+                                        .borderRadius(.zero)
                                         .background(.var(ThemeVars.rule))
                                         .pointerEvents(.none)
+                                        .transition("opacity", .ms(140), .ease)
+                                        .media(.raw("(prefers-reduced-motion:reduce)")) {
+                                            .custom("transition", "none")
+                                        }
                                         .media(.raw("(hover:hover) and (pointer:fine)")) {
                                             .inset(.inline, .rem(0.65))
                                         }
