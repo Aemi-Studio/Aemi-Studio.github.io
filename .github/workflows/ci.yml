@@ -30,6 +30,11 @@ jobs:
           key: swift-6.4.1-release-${{ hashFiles('Package.resolved') }}
           restore-keys: swift-6.4.1-release-
 
+      - name: Install OpenGraph rasterizer & fonts
+        run: |
+          apt-get update -qq
+          apt-get install -y -qq --no-install-recommends librsvg2-bin fonts-inter webp-pixbuf-loader
+
       - name: Build static site
         run: swift run -c release AemiStudioSite --output dist
 
@@ -47,6 +52,12 @@ jobs:
           test -f dist/llms.txt
           test -f dist/assets/images/icon-cami.webp
           test -f dist/assets/fonts/SFPro.woff2
+          test -f dist/assets/og/home-en.png
+          test -f dist/assets/og/home-fr.png
+          test -f dist/assets/og/cami-en.png
+          test -f dist/assets/og/nad-en.png
+          test -f dist/assets/og/stations-en.png
+          test -f dist/assets/og/privacy-en.png
 
       - name: Upload site artifact
         if: github.event_name == 'pull_request'

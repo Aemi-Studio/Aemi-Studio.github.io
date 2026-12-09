@@ -50,6 +50,7 @@ struct AemiStudioSiteCLI: ParsableCommand {
         let outPath = URL(fileURLWithPath: root).appendingPathComponent(output).path
         let report = try SiteBuilder.build(pages: pages, config: config, outputDirectory: outPath)
         try copyStaticAssets(root: root, output: outPath)
+        try generateOpenGraphImages(root: root, output: outPath)
 
         for finding in report.auditFindings {
             print("[\(finding.severity)] \(finding.path) (\(finding.rule)): \(finding.message)")
@@ -136,5 +137,73 @@ struct AemiStudioSiteCLI: ParsableCommand {
             if fm.fileExists(atPath: dst) { try fm.removeItem(atPath: dst) }
             try fm.copyItem(atPath: src, toPath: dst)
         }
+    }
+
+    private func generateOpenGraphImages(root: String, output: String) throws {
+        let brand = OpenGraphBrand(bold: "aemi", light: "studio", host: "aemi.studio")
+        let ogDir = "\(output)/assets/og"
+        var specs: [OpenGraphCardSpec] = [
+            OpenGraphCardSpec(
+                outputPath: "\(ogDir)/home-en.png",
+                brand: brand,
+                title: "Small, careful apps for Apple platforms",
+                subtitle: "A non-profit side project making native apps for iPhone, iPad and Mac.",
+                footer: "Cami Calendar · Nad · Stations · Zero tracking"
+            ),
+            OpenGraphCardSpec(
+                outputPath: "\(ogDir)/home-fr.png",
+                brand: brand,
+                title: "De petites apps soignées pour Apple",
+                subtitle: "Un side project sans but lucratif pour iPhone, iPad et Mac.",
+                footer: "Cami Calendar · Nad · Stations · Zéro pistage"
+            ),
+            OpenGraphCardSpec(
+                outputPath: "\(ogDir)/privacy-en.png",
+                brand: brand,
+                eyebrow: "Privacy",
+                title: "We don’t store, sell or share your data.",
+                subtitle: "No analytics, no cookies, no third-party scripts across our apps and this website.",
+                footer: "public@aemi.studio · aemi.studio/privacy"
+            ),
+            OpenGraphCardSpec(
+                outputPath: "\(ogDir)/privacy-fr.png",
+                brand: brand,
+                eyebrow: "Confidentialité",
+                title: "Aucune donnée stockée, vendue ni partagée.",
+                subtitle: "Aucun analytics, aucun cookie ni script tiers dans nos apps et sur ce site.",
+                footer: "public@aemi.studio · aemi.studio/fr/privacy"
+            )
+        ]
+
+        for project in StudioCatalog.projects {
+            let iconDisk = "\(root)\(project.icon)"
+            for locale in [LocaleIdentifier.english, LocaleIdentifier.french] {
+                let isFR = locale.languageCode == "fr"
+                let lang = isFR ? "fr" : "en"
+                let footer: String =
+                    if project.isAcademyLab {
+                        isFR ? "Apple Developer Academy · Archive Lab" : "Apple Developer Academy · Lab archive"
+                    } else if let partner = project.partnerName {
+                        isFR ? "En partenariat avec \(partner) · Zéro pistage" : "In partnership with \(partner) · Zero tracking"
+                    } else if project.isSoon {
+                        isFR ? "Bientôt disponible · Side project sans but lucratif" : "Coming soon · Non-profit side project"
+                    } else {
+                        isFR ? "Side project sans but lucratif · Zéro pistage" : "Non-profit side project · Zero tracking"
+                    }
+                specs.append(
+                    OpenGraphCardSpec(
+                        outputPath: "\(ogDir)/\(project.slug)-\(lang).png",
+                        brand: brand,
+                        title: project.name,
+                        subtitle: project.subtitle.text(for: locale),
+                        footer: footer,
+                        iconPath: FileManager.default.fileExists(atPath: iconDisk) ? iconDisk : nil
+                    )
+                )
+            }
+        }
+
+        try OpenGraphGenerator.generate(specs)
+        print("Generated \(specs.count) OpenGraph images -> \(output)/assets/og/")
     }
 }

@@ -7,6 +7,7 @@ struct StudioHomePage: Page {
     let locale: LocaleIdentifier
 
     var metadata: PageMetadata {
+        let lang = locale.languageCode == "fr" ? "fr" : "en"
         let orgLD = """
         {"@context":"https://schema.org","@type":"Organization","name":"Aemi Studio","url":"https://aemi.studio","email":"mailto:public@aemi.studio","sameAs":["https://github.com/Aemi-Studio"],"founder":{"@type":"Person","name":"Guillaume Coquard","url":"https://gcqd.fr"}}
         """
@@ -15,7 +16,7 @@ struct StudioHomePage: Page {
             description: locale.languageCode == "fr"
                 ? "Un side project sans but lucratif\u{202F}: de petites apps soignées pour iPhone, iPad et Mac."
                 : "A non-profit side project making small, careful apps for iPhone, iPad and Mac.",
-            openGraphImage: "https://aemi.studio/assets/images/home.opengraph.jpg",
+            openGraphImage: "https://aemi.studio/assets/og/home-\(lang).png",
             jsonLD: [orgLD]
         )
     }
@@ -82,6 +83,7 @@ struct StudioProjectPage: Page {
     let locale: LocaleIdentifier
 
     var metadata: PageMetadata {
+        let lang = locale.languageCode == "fr" ? "fr" : "en"
         let desc = project.subtitle.text(for: locale).replacingOccurrences(of: "\"", with: "\\\"")
         let appLD = """
         {"@context":"https://schema.org","@type":"SoftwareApplication","name":"\(project.name)","description":"\(desc)","applicationCategory":"UtilitiesApplication","operatingSystem":"iOS, iPadOS, macOS","url":"https://aemi.studio\(project.path(for: locale))","author":{"@type":"Organization","name":"Aemi Studio","url":"https://aemi.studio"}}
@@ -89,7 +91,7 @@ struct StudioProjectPage: Page {
         return PageMetadata(
             title: "\(project.name) · Aemi Studio",
             description: project.subtitle.text(for: locale),
-            openGraphImage: "https://aemi.studio/assets/images/\(project.slug).opengraph.jpg",
+            openGraphImage: "https://aemi.studio/assets/og/\(project.slug)-\(lang).png",
             jsonLD: [appLD]
         )
     }
@@ -215,12 +217,13 @@ struct StudioPrivacyPage: Page {
 
     var metadata: PageMetadata {
         let isFR = locale.languageCode == "fr"
+        let lang = isFR ? "fr" : "en"
         return PageMetadata(
             title: isFR ? "Confidentialité · Aemi Studio" : "Privacy · Aemi Studio",
             description: isFR
                 ? "Nos apps ne stockent, ne vendent ni ne partagent aucune donnée."
                 : "Our apps don’t store, sell or share any of our users’ data.",
-            openGraphImage: "https://aemi.studio/assets/images/privacy.opengraph.jpg"
+            openGraphImage: "https://aemi.studio/assets/og/privacy-\(lang).png"
         )
     }
 
