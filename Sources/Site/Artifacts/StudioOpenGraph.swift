@@ -24,8 +24,7 @@ enum StudioOpenGraph {
                     OpenGraphCardSpec(
                         outputPath: "\(ogDir)/privacy-\(lang).png",
                         brand: brand,
-                        eyebrow: L10n.string(.navPrivacy, locale: locale),
-                        title: L10n.string(.studioPrivacyStatement, locale: locale),
+                        title: L10n.string(.navPrivacy, locale: locale),
                         subtitle: L10n.string(.ogPrivacySubtitle, locale: locale),
                         footer: "aemi.studio\(lang == "fr" ? "/fr" : "")/privacy"
                     )
