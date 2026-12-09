@@ -86,14 +86,14 @@ enum StudioCatalog {
             name: "Cami Calendar",
             icon: "/assets/images/icon-cami.webp",
             section: .apps,
-            subtitle: Bilingual(en: "Native calendar widget", fr: "Widget calendrier natif"),
+            subtitle: Bilingual(en: "Calendar widget", fr: "Widget calendrier"),
             shelfLine: Bilingual(
-                en: "A better calendar widget for iPhone, iPad and Mac.",
-                fr: "Un widget calendrier plus clair pour iPhone, iPad et Mac."
+                en: "Calendar widget for iPhone, iPad and Mac.",
+                fr: "Widget calendrier pour iPhone, iPad et Mac."
             ),
             body: Bilingual(
-                en: "Cami Calendar is a native, better calendar widget for iPhone, iPad and Mac.",
-                fr: "Cami Calendar est un widget calendrier natif plus clair pour iPhone, iPad et Mac."
+                en: "Cami Calendar is a calendar widget for iPhone, iPad and Mac.",
+                fr: "Cami Calendar est un widget calendrier pour iPhone, iPad et Mac."
             ),
             isSoon: false,
             isAcademyLab: false,

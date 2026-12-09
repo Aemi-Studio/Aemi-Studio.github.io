@@ -4,8 +4,8 @@
   "strings": {
     "studio.about": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "A non-profit side project. We make small, careful apps for iPhone, iPad and Mac, and we don’t collect anything about the people who use them." } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Un side project sans but lucratif. On crée de petites apps soignées pour iPhone, iPad et Mac, sans rien collecter sur les personnes qui les utilisent." } }
+        "en": { "stringUnit": { "state": "translated", "value": "Apps for iPhone, iPad and Mac." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Apps pour iPhone, iPad et Mac." } }
       }
     },
     "nav.apps": {

@@ -38,7 +38,7 @@ struct AemiStudioSiteCLI: ParsableCommand {
         let pages = buildEntries()
         let config = SiteBuildConfig(
             title: "Aemi Studio",
-            summary: "Non-profit side project making small, careful apps for iPhone, iPad and Mac.",
+            summary: "Apps for iPhone, iPad and Mac.",
             siteHost: "aemi.studio",
             siteBaseURL: "https://aemi.studio",
             mode: debug ? .debug : .release,
@@ -146,31 +146,31 @@ struct AemiStudioSiteCLI: ParsableCommand {
             OpenGraphCardSpec(
                 outputPath: "\(ogDir)/home-en.png",
                 brand: brand,
-                title: "Small, careful apps for Apple platforms",
-                subtitle: "A non-profit side project making native apps for iPhone, iPad and Mac.",
-                footer: "Cami Calendar · Nad · Stations · Zero tracking"
+                title: "Aemi Studio",
+                subtitle: "Apps for iPhone, iPad and Mac.",
+                footer: "Cami Calendar · Nad · Stations"
             ),
             OpenGraphCardSpec(
                 outputPath: "\(ogDir)/home-fr.png",
                 brand: brand,
-                title: "De petites apps soignées pour Apple",
-                subtitle: "Un side project sans but lucratif pour iPhone, iPad et Mac.",
-                footer: "Cami Calendar · Nad · Stations · Zéro pistage"
+                title: "Aemi Studio",
+                subtitle: "Apps pour iPhone, iPad et Mac.",
+                footer: "Cami Calendar · Nad · Stations"
             ),
             OpenGraphCardSpec(
                 outputPath: "\(ogDir)/privacy-en.png",
                 brand: brand,
                 eyebrow: "Privacy",
-                title: "We don’t store, sell or share your data.",
-                subtitle: "No analytics, no cookies, no third-party scripts across our apps and this website.",
+                title: "Privacy policy",
+                subtitle: "Our apps don’t store, sell or share any of our users’ data.",
                 footer: "public@aemi.studio · aemi.studio/privacy"
             ),
             OpenGraphCardSpec(
                 outputPath: "\(ogDir)/privacy-fr.png",
                 brand: brand,
                 eyebrow: "Confidentialité",
-                title: "Aucune donnée stockée, vendue ni partagée.",
-                subtitle: "Aucun analytics, aucun cookie ni script tiers dans nos apps et sur ce site.",
+                title: "Politique de confidentialité",
+                subtitle: "Nos apps ne stockent, ne vendent ni ne partagent aucune donnée.",
                 footer: "public@aemi.studio · aemi.studio/fr/privacy"
             )
         ]
@@ -182,13 +182,13 @@ struct AemiStudioSiteCLI: ParsableCommand {
                 let lang = isFR ? "fr" : "en"
                 let footer: String =
                     if project.isAcademyLab {
-                        isFR ? "Apple Developer Academy · Archive Lab" : "Apple Developer Academy · Lab archive"
+                        "Apple Developer Academy · Lab"
                     } else if let partner = project.partnerName {
-                        isFR ? "En partenariat avec \(partner) · Zéro pistage" : "In partnership with \(partner) · Zero tracking"
+                        isFR ? "En partenariat avec \(partner)" : "In partnership with \(partner)"
                     } else if project.isSoon {
-                        isFR ? "Bientôt disponible · Side project sans but lucratif" : "Coming soon · Non-profit side project"
+                        isFR ? "TestFlight · aemi.studio\(project.path(for: locale))" : "TestFlight · aemi.studio\(project.path(for: locale))"
                     } else {
-                        isFR ? "Side project sans but lucratif · Zéro pistage" : "Non-profit side project · Zero tracking"
+                        "iPhone, iPad & Mac · aemi.studio\(project.path(for: locale))"
                     }
                 specs.append(
                     OpenGraphCardSpec(

@@ -14,8 +14,8 @@ struct StudioHomePage: Page {
         return PageMetadata(
             title: "Aemi Studio",
             description: locale.languageCode == "fr"
-                ? "Un side project sans but lucratif\u{202F}: de petites apps soignées pour iPhone, iPad et Mac."
-                : "A non-profit side project making small, careful apps for iPhone, iPad and Mac.",
+                ? "Apps pour iPhone, iPad et Mac."
+                : "Apps for iPhone, iPad and Mac.",
             openGraphImage: "https://aemi.studio/assets/og/home-\(lang).png",
             jsonLD: [orgLD]
         )
