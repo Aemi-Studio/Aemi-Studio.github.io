@@ -33,6 +33,8 @@ struct AemiStudioSite: Site {
     func artifacts(in context: SiteBuildContext) throws -> [SiteArtifact] {
         SiteArtifact.mergeDirectory(source: "assets", destination: "assets")
         SiteArtifact.copyItem(source: "favicon.ico", destination: "favicon.ico")
+        SiteArtifact.copyItem(source: "favicon.svg", destination: "favicon.svg")
+        SiteArtifact.copyItem(source: "apple-touch-icon.png", destination: "apple-touch-icon.png")
         SiteArtifact.copyItem(source: ".well-known", destination: ".well-known")
         SiteArtifact.openGraph(StudioOpenGraph.cards(in: context))
     }

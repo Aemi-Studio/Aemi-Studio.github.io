@@ -4,6 +4,7 @@ enum StudioOpenGraph {
     static func cards(in context: SiteBuildContext) -> [OpenGraphCardSpec] {
         let brand = OpenGraphBrand(bold: "aemi", light: "studio", host: "aemi.studio")
         let ogDir = "\(context.outputDirectory)/assets/og"
+        let homeIcons = StudioCatalog.apps.map { "\(context.rootDirectory)\($0.icon)" }
 
         var specs: [OpenGraphCardSpec] = [LocaleIdentifier.english, .french]
             .flatMap { locale -> [OpenGraphCardSpec] in
@@ -14,7 +15,11 @@ enum StudioOpenGraph {
                         brand: brand,
                         title: "aemistudio",
                         subtitle: L10n.string(.metaHomeDescription, locale: locale),
-                        footer: "Cami Calendar · Nad · Stations · aemi.studio"
+                        footer: "Cami Calendar · Nad · Stations",
+                        style: OpenGraphCardStyle(
+                            showcaseIcons: homeIcons,
+                            brandHeroMode: true
+                        )
                     ),
                     OpenGraphCardSpec(
                         outputPath: "\(ogDir)/privacy-\(lang).png",
