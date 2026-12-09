@@ -16,20 +16,6 @@ enum StudioTheme {
         )
     }
 
-    private static var hoverRevealUnderline: CSSRuleItem {
-        CSSRuleItem.textDecoration(.underline)
-            .textDecorationColor(.transparent)
-            .textUnderlineOffset(.em(0.2))
-            .transition("text-decoration-color", .ms(140), .ease)
-    }
-
-    private static var inlineAccentLink: CSSRuleItem {
-        CSSRuleItem.textDecorationColor(.var(ThemeVars.faint))
-            .textUnderlineOffset(.em(0.2))
-            .transition("text-decoration-color", .ms(140), .ease)
-            .hover { .textDecorationColor(.var(ThemeVars.fg)) }
-    }
-
     private static func displayHeading(lineHeight: Double, weight: CSSTypographyValue.FontWeight? = nil) -> CSSRuleItem
     {
         var base = CSSRuleItem.fontFamily(.var(ThemeVars.fontDisplay))
@@ -55,7 +41,29 @@ enum StudioTheme {
             .descendant(.element("img")) { .width(.rem(iconRem)).height(.rem(iconRem)) }
     }
 
-    static var styleSheet: AemiCSS.StyleSheet { ThemeStyleSheet.base + overrides + StudioTouchStyles.sheet }
+    static var styleSheet: AemiCSS.StyleSheet {
+        ThemeStyleSheet.base + overrides + hoverTaxonomySheet + StudioTouchStyles.sheet
+    }
+
+    private static var hoverTaxonomySheet: AemiCSS.StyleSheet {
+        ThemeStyleSheet.squirclePillRules(
+            for: [
+                .compound([.element("a"), .class(StudioClasses.appStatus)]),
+                .class(StudioClasses.sectionNote) >> .element("a")
+            ],
+            in: .overrides
+        )
+            + ThemeStyleSheet.prosePillRules(
+                for: [
+                    .class(StudioClasses.lede) >> .element("a"),
+                    .class(StudioClasses.appPartner) >> .element("a"),
+                    .class(StudioClasses.footnotes) >> .element("a"),
+                    .element("dd") >> .element("a"),
+                    (.element("main") > .element("p")) >> .element("a")
+                ],
+                in: .overrides
+            )
+    }
 
     private static var overrides: AemiCSS.StyleSheet {
         AemiCSS.StyleSheet {
@@ -67,13 +75,12 @@ enum StudioTheme {
                 )
 
                 .layer(.base) {
-                    .rule(.element("p") >> .element("a"), .element("dd") >> .element("a")) { inlineAccentLink }
-                        // Buttons don't inherit type or color the way links do; lower layer than `.button-primary`.
-                        .rule(.element("button")) {
-                            .fontFamily(.var(ThemeVars.fontSans))
-                                .lineHeight(.unitless(1.5))
-                                .color(.inherit)
-                        }
+                    // Buttons don't inherit type or color the way links do; lower layer than `.button-primary`.
+                    .rule(.element("button")) {
+                        .fontFamily(.var(ThemeVars.fontSans))
+                            .lineHeight(.unitless(1.5))
+                            .color(.inherit)
+                    }
                 }
 
                 .layer(.overrides) {
@@ -93,19 +100,16 @@ enum StudioTheme {
                             .margin(.blockEnd, .var(ThemeVars.space6))
                     }
                     .rule(.class(StudioClasses.appRow)) {
-                        .position(.relative)
+                        ThemeStyleSheet.squircleRowHighlight
+                        CSSRuleItem.position(.relative)
                             .zIndex(0)
                             .display(.grid)
                             .gridTemplateColumns(.length(.rem(3.25)), .length(.fr(1)), .length(.auto))
                             .gap(.column, .var(ThemeVars.space4))
                             .alignItems(.center)
                             .padding(.block, .rem(0.65))
-                            .padding(.inline, .rem(0.65))
-                            .margin(.inline, .rem(-0.65))
-                            .borderRadius(.px(11))
-                            .transition("background-color", .ms(150), .ease)
-                            .supports(.supportsCornerShape(.squircle)) {
-                                .cornerShape(.superellipse(1.65)).borderRadius(.px(14))
+                            .media(.raw("(hover:hover) and (pointer:fine)")) {
+                                .padding(.inline, .rem(0.65)).margin(.inline, .rem(-0.65))
                             }
                             .firstChild { .padding(.blockStart, .rem(0.4)) }
                             .adjacentSibling(.class(StudioClasses.appRow)) {
@@ -113,27 +117,26 @@ enum StudioTheme {
                                     .content(.string(""))
                                         .position(.absolute)
                                         .inset(.blockStart, .px(0))
-                                        .inset(.inline, .rem(0.65))
+                                        .inset(.inline, .zero)
                                         .height(.px(1))
                                         .background(.var(ThemeVars.rule))
                                         .pointerEvents(.none)
+                                        .media(.raw("(hover:hover) and (pointer:fine)")) {
+                                            .inset(.inline, .rem(0.65))
+                                        }
                                 }
                             }
                             .descendant(.element("img")) {
                                 CSSRuleItem.width(.rem(3.25)).height(.rem(3.25))
                                 iconShadow(y: 1, blur: 2, alpha: "0.08")
                             }
-                            .media(.raw("(hover:hover)")) {
-                                .hover {
-                                    .custom("background-color", "color-mix(in oklab,var(--fg) 6%,transparent)")
-                                }
-                            }
                     }
-                    .rule(.class(StudioClasses.appTitle), .class(StudioClasses.appStatus)) {
-                        hoverRevealUnderline
-                        CSSRuleItem.hover { .textDecorationColor(.var(ThemeVars.faint)) }
+                    .rule(.class(StudioClasses.appTitle)) {
+                        .display(.block)
+                            .fontWeight(.medium)
+                            .textDecoration(.none)
+                            .after { .content(.string("")).position(.absolute).inset(.zero) }
                     }
-                    .rule(.class(StudioClasses.appTitle)) { .display(.block).fontWeight(.medium) }
                     .rule(.class(StudioClasses.appDesc), .class(StudioClasses.personRole)) {
                         .display(.block)
                             .color(.var(ThemeVars.muted))
@@ -145,6 +148,7 @@ enum StudioTheme {
                             .fontSize(.rem(0.8125))
                             .color(.var(ThemeVars.fg))
                             .whiteSpace(.nowrap)
+                            .textDecoration(.none)
                     }
                     .rule(.class(StudioClasses.appHead), .class(StudioClasses.privacyDl)) { .display(.grid) }
                     .rule(.class(StudioClasses.appHead)) {
@@ -187,10 +191,7 @@ enum StudioTheme {
                             .color(.var(ThemeVars.muted))
                     }
                     .rule(.class(StudioClasses.appPartner), .class(StudioClasses.sectionNote)) {
-                        .descendant(.element("a")) {
-                            CSSRuleItem.color(.var(ThemeVars.fg))
-                            inlineAccentLink
-                        }
+                        .descendant(.element("a")) { .color(.var(ThemeVars.fg)) }
                     }
                     .rule(.class(StudioClasses.appPartner)) { .margin(.blockStart, .var(ThemeVars.space2)) }
                     .rule(.class(StudioClasses.sectionNote)) { .margin(.blockStart, .var(ThemeVars.space3)) }
@@ -239,13 +240,15 @@ enum StudioTheme {
                             .gap(.var(ThemeVars.space4), .var(ThemeVars.space5))
                     }
                     .rule(.class(StudioClasses.person)) {
-                        .display(.flex)
+                        ThemeStyleSheet.squircleRowHighlight
+                        CSSRuleItem.display(.flex)
                             .gap(.var(ThemeVars.space3))
                             .alignItems(.center)
                             .textDecoration(.none)
                             .minSize(.block, .px(44))
-                            .descendant(.element("strong")) { hoverRevealUnderline }
-                            .hover { .descendant(.element("strong")) { .textDecorationColor(.var(ThemeVars.faint)) } }
+                            .media(.raw("(hover:hover) and (pointer:fine)")) {
+                                .padding(.rem(0.4), .rem(0.55)).margin(.rem(-0.4), .rem(-0.55))
+                            }
                             .descendant(.element("img")) {
                                 .width(.rem(2.5)).height(.rem(2.5)).borderRadius(.percent(50))
                             }
