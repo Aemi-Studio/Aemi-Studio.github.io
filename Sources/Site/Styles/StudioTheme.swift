@@ -130,17 +130,24 @@ enum StudioTheme {
                     }
                     .rule(.class(StudioClasses.appTitleRow)) {
                         flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space3)
-                        CSSRuleItem.alignItems(.baseline)
+                        CSSRuleItem.alignItems(.center)
                     }
                     .rule(.class(StudioClasses.appBadge)) {
-                        .fontSize(.rem(0.75))
+                        .display(.inlineFlex)
+                            .alignItems(.center)
+                            .fontSize(.rem(0.75))
                             .fontWeight(.medium)
+                            .lineHeight(.unitless(1))
                             .letterSpacing(.var(ThemeVars.trackSmall))
                             .color(.var(ThemeVars.muted))
+                            .background(.var(ThemeVars.surface))
                             .border(.px(1), .solid, .var(ThemeVars.rule))
                             .borderRadius(.px(999))
-                            .padding(.rem(0.15), .rem(0.6))
-                            .transform(.translateY(.em(-0.18)))
+                            .padding(.rem(0.28), .rem(0.6))
+                            .descendant(.element("sup")) {
+                                .lineHeight(.unitless(0))
+                                    .margin(.inlineStart, .em(0.08))
+                            }
                     }
                     .rule(
                         .class(StudioClasses.appPartner),

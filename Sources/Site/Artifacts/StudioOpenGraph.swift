@@ -1,67 +1,49 @@
 internal import Esperluette
-internal import Foundation
 
 enum StudioOpenGraph {
     static func cards(in context: SiteBuildContext) -> [OpenGraphCardSpec] {
         let brand = OpenGraphBrand(bold: "aemi", light: "studio", host: "aemi.studio")
         let ogDir = "\(context.outputDirectory)/assets/og"
 
-        var specs: [OpenGraphCardSpec] = [
-            OpenGraphCardSpec(
-                outputPath: "\(ogDir)/home-en.png",
-                brand: brand,
-                title: "Aemi Studio",
-                subtitle: "Apps for iPhone, iPad and Mac.",
-                footer: "Cami Calendar · Nad · Stations"
-            ),
-            OpenGraphCardSpec(
-                outputPath: "\(ogDir)/home-fr.png",
-                brand: brand,
-                title: "Aemi Studio",
-                subtitle: "Apps pour iPhone, iPad et Mac.",
-                footer: "Cami Calendar · Nad · Stations"
-            ),
-            OpenGraphCardSpec(
-                outputPath: "\(ogDir)/privacy-en.png",
-                brand: brand,
-                eyebrow: "Privacy",
-                title: "Privacy policy",
-                subtitle: "Our apps don’t store, sell or share any of our users’ data.",
-                footer: "public@aemi.studio · aemi.studio/privacy"
-            ),
-            OpenGraphCardSpec(
-                outputPath: "\(ogDir)/privacy-fr.png",
-                brand: brand,
-                eyebrow: "Confidentialité",
-                title: "Politique de confidentialité",
-                subtitle: "Nos apps ne stockent, ne vendent ni ne partagent aucune donnée.",
-                footer: "public@aemi.studio · aemi.studio/fr/privacy"
-            )
-        ]
+        var specs: [OpenGraphCardSpec] = [LocaleIdentifier.english, .french]
+            .flatMap { locale -> [OpenGraphCardSpec] in
+                let lang = locale.languageCode
+                return [
+                    OpenGraphCardSpec(
+                        outputPath: "\(ogDir)/home-\(lang).png",
+                        brand: brand,
+                        title: "aemistudio",
+                        subtitle: L10n.string(.metaHomeDescription, locale: locale),
+                        footer: "Cami Calendar · Nad · Stations · aemi.studio"
+                    ),
+                    OpenGraphCardSpec(
+                        outputPath: "\(ogDir)/privacy-\(lang).png",
+                        brand: brand,
+                        eyebrow: L10n.string(.navPrivacy, locale: locale),
+                        title: L10n.string(.studioPrivacyStatement, locale: locale),
+                        subtitle: L10n.string(.ogPrivacySubtitle, locale: locale),
+                        footer: "aemi.studio\(lang == "fr" ? "/fr" : "")/privacy"
+                    )
+                ]
+            }
 
         for project in StudioCatalog.projects {
-            let iconDisk = "\(context.rootDirectory)\(project.icon)"
-            for locale in [LocaleIdentifier.english, LocaleIdentifier.french] {
-                let isFR = locale.languageCode == "fr"
-                let lang = isFR ? "fr" : "en"
-                let footer: String =
-                    if project.isAcademyLab {
-                        "Apple Developer Academy · Lab"
-                    } else if let partner = project.partnerName {
-                        isFR ? "En partenariat avec \(partner)" : "In partnership with \(partner)"
-                    } else if project.isSoon {
-                        "TestFlight · aemi.studio\(project.path(for: locale))"
-                    } else {
-                        "iPhone, iPad & Mac · aemi.studio\(project.path(for: locale))"
-                    }
+            let iconDiskPath = "\(context.rootDirectory)\(project.icon)"
+            for locale in [LocaleIdentifier.english, .french] {
+                let eyebrow =
+                    project.section == .lab
+                    ? L10n.string(.navLab, locale: locale)
+                    : (project.isSoon
+                        ? L10n.string(.studioSoon, locale: locale) : L10n.string(.navApps, locale: locale))
                 specs.append(
                     OpenGraphCardSpec(
-                        outputPath: "\(ogDir)/\(project.slug)-\(lang).png",
+                        outputPath: "\(ogDir)/\(project.slug)-\(locale.languageCode).png",
                         brand: brand,
+                        eyebrow: eyebrow,
                         title: project.name,
                         subtitle: project.subtitle.text(for: locale),
-                        footer: footer,
-                        iconPath: FileManager.default.fileExists(atPath: iconDisk) ? iconDisk : nil
+                        footer: "aemi.studio\(project.path(for: locale))",
+                        iconPath: iconDiskPath
                     )
                 )
             }

@@ -5,7 +5,6 @@ struct HomePage: Page {
     let locale: LocaleIdentifier
 
     var metadata: PageMetadata {
-        let isFR = locale.languageCode == "fr"
         let org = SchemaOrganization(
             name: "Aemi Studio",
             url: "https://aemi.studio",
@@ -15,8 +14,8 @@ struct HomePage: Page {
         )
         return PageMetadata(
             title: "Aemi Studio",
-            description: isFR ? "Apps pour iPhone, iPad et Mac." : "Apps for iPhone, iPad and Mac.",
-            openGraphImage: "https://aemi.studio/assets/og/home-\(isFR ? "fr" : "en").png",
+            description: L10n.string(.metaHomeDescription, locale: locale),
+            openGraphImage: "https://aemi.studio/assets/og/home-\(locale.languageCode).png",
             jsonLD: [JSONLDEncoder.encode(org)]
         )
     }
@@ -31,19 +30,19 @@ struct HomePage: Page {
             HTMLFlow.h1(classes: .class(StudioClasses.visuallyHidden)) { "Aemi Studio" }
             HTMLFlow.p(classes: .class(StudioClasses.lede)) { Text(.studioAbout) }
 
-            shelfSection(id: "apps", title: "Apps", projects: StudioCatalog.apps) {
+            shelfSection(id: "apps", title: .localized(.navApps), projects: StudioCatalog.apps) {
                 HTMLFlow.p(classes: .class(StudioClasses.sectionNote)) { Text(.studioInProgress) }
             }
 
-            shelfSection(id: "lab", title: "Lab", projects: StudioCatalog.lab) {
-                StudioFooter.academyNote(isFR: isFR, plural: true, classes: .class(StudioClasses.sectionNote))
+            shelfSection(id: "lab", title: .localized(.navLab), projects: StudioCatalog.lab) {
+                StudioFooter.academyNote(plural: true, classes: .class(StudioClasses.sectionNote))
             }
 
-            SiteLedgerSection(id: "team", title: isFR ? "Équipe" : "Team") {
+            SiteLedgerSection(id: "team", title: .localized(.secTeam)) {
                 ContributorsGrid(credits: StudioCatalog.studioTeam)
             }
 
-            SiteLedgerSection(id: "privacy", title: isFR ? "Confidentialité" : "Privacy") {
+            SiteLedgerSection(id: "privacy", title: .localized(.navPrivacy)) {
                 HTMLFlow.p {
                     Text(.studioPrivacyStatement)
                     " "
@@ -58,11 +57,11 @@ struct HomePage: Page {
 
     private func shelfSection(
         id: String,
-        title: String,
+        title: HTMLTextValue,
         projects: [StudioProject],
         note: () -> HTMLFlow
     ) -> SiteLedgerSection {
-        SiteLedgerSection(id: id, title: .verbatim(title)) {
+        SiteLedgerSection(id: id, title: title) {
             HTMLFlow.ul(.role(.list)) {
                 HTMLListItems.forEach(projects) { project in appRow(project) }
             }

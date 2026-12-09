@@ -16,17 +16,11 @@ struct StudioFooter: ScopedView {
         }
     }
 
-    static func academyNote(isFR: Bool, plural: Bool, classes: ClassList) -> HTMLFlow {
-        let prefix =
-            if isFR {
-                plural ? "Réalisés à l’" : "Réalisé à l’"
-            } else {
-                "Made at the "
-            }
-        return HTMLFlow.p(classes: classes) {
-            prefix
+    static func academyNote(plural: Bool, classes: ClassList) -> HTMLFlow {
+        HTMLFlow.p(classes: classes) {
+            Text(plural ? .studioAcademyPrefixPlural : .studioAcademyPrefix)
             HTMLPhrasing.a(href: "https://developeracademy.unina.it") { "Apple Developer Academy" }
-            isFR ? " à Naples." : " in Naples."
+            Text(.studioAcademySuffix)
         }
     }
 

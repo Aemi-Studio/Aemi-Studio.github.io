@@ -2,12 +2,6 @@
   "sourceLanguage": "en",
   "version": "1.1",
   "strings": {
-    "studio.about": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Apps for iPhone, iPad and Mac." } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Apps pour iPhone, iPad et Mac." } }
-      }
-    },
     "nav.apps": {
       "localizations": {
         "en": { "stringUnit": { "state": "translated", "value": "Apps" } },
@@ -18,36 +12,6 @@
       "localizations": {
         "en": { "stringUnit": { "state": "translated", "value": "Lab" } },
         "fr": { "stringUnit": { "state": "translated", "value": "Lab" } }
-      }
-    },
-    "nav.oss": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Open source" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Open source" } }
-      }
-    },
-    "nav.team": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Team" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Équipe" } }
-      }
-    },
-    "nav.contributors": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Contributors" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Contributeurs" } }
-      }
-    },
-    "nav.earlier": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Earlier contributors" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Contributeurs initiaux" } }
-      }
-    },
-    "nav.partnership": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Partnership" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Partenariat" } }
       }
     },
     "nav.privacy": {
@@ -62,16 +26,94 @@
         "fr": { "stringUnit": { "state": "translated", "value": "Politique de confidentialité" } }
       }
     },
+    "nav.oss": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Open source" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Open source" } }
+      }
+    },
     "nav.lang_other": {
       "localizations": {
         "en": { "stringUnit": { "state": "translated", "value": "Français" } },
         "fr": { "stringUnit": { "state": "translated", "value": "English" } }
       }
     },
+    "sec.team": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Team" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Équipe" } }
+      }
+    },
+    "sec.earlier": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Earlier contributors" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Contributeurs initiaux" } }
+      }
+    },
+    "sec.contributors": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Contributors" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Contributeurs" } }
+      }
+    },
+    "a11y.screenshots": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Screenshots" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Captures d’écran" } }
+      }
+    },
+    "meta.home_description": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Apps for iPhone, iPad and Mac." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Apps pour iPhone, iPad et Mac." } }
+      }
+    },
+    "meta.privacy_title": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Privacy · Aemi Studio" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Confidentialité · Aemi Studio" } }
+      }
+    },
+    "studio.about": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Apps for iPhone, iPad and Mac." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Apps pour iPhone, iPad et Mac." } }
+      }
+    },
     "studio.in_progress": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Two more in the works." } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Deux autres projets en cours." } }
+        "en": { "stringUnit": { "state": "translated", "value": "More in progress." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "D’autres en cours." } }
+      }
+    },
+    "studio.partner_prefix": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "In partnership with " } },
+        "fr": { "stringUnit": { "state": "translated", "value": "En partenariat avec " } }
+      }
+    },
+    "studio.academy_prefix": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Made at the " } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Réalisé à l’" } }
+      }
+    },
+    "studio.academy_prefix_plural": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Made at the " } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Réalisés à l’" } }
+      }
+    },
+    "studio.academy_suffix": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": " in Naples." } },
+        "fr": { "stringUnit": { "state": "translated", "value": " à Naples." } }
+      }
+    },
+    "studio.privacy_statement": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "Our apps don’t store, sell or share any of our users’ data." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Nos apps ne stockent, ne vendent ni ne partagent aucune donnée de leurs utilisateurs." } }
       }
     },
     "studio.soon": {
@@ -82,25 +124,13 @@
     },
     "studio.soon_note": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Stations is in beta on TestFlight. No App Store date yet." } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Stations est en bêta sur TestFlight. Pas encore de date sur l’App Store." } }
-      }
-    },
-    "studio.privacy_statement": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Our apps don’t store, sell or share any of our users’ data." } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Nos apps ne stockent, ne vendent ni ne partagent aucune donnée de leurs utilisateurs." } }
-      }
-    },
-    "studio.code_private": {
-      "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Source code is not public yet." } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Le code source n’est pas encore public." } }
+        "en": { "stringUnit": { "state": "translated", "value": "Available in beta on TestFlight; not yet on the App Store." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Disponible en bêta sur TestFlight ; pas encore sur l’App Store." } }
       }
     },
     "action.app_store": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Get it on the App Store" } },
+        "en": { "stringUnit": { "state": "translated", "value": "Download on the App Store" } },
         "fr": { "stringUnit": { "state": "translated", "value": "Télécharger sur l’App Store" } }
       }
     },
@@ -112,38 +142,44 @@
     },
     "action.source": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Source code" } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Code source" } }
+        "en": { "stringUnit": { "state": "translated", "value": "Source on GitHub" } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Code sur GitHub" } }
       }
     },
-    "privacy.applies_label": {
+    "privacy.applies.label": {
       "localizations": {
         "en": { "stringUnit": { "state": "translated", "value": "Applies to" } },
         "fr": { "stringUnit": { "state": "translated", "value": "Concerne" } }
       }
     },
-    "privacy.applies_value": {
+    "privacy.applies.value": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "Cami Calendar, Nad, Stations and the Lab apps." } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Cami Calendar, Nad, Stations et les apps du Lab." } }
+        "en": { "stringUnit": { "state": "translated", "value": "Cami Calendar, Nad, Stations, Pasitea and Bilbary, on iOS, iPadOS and macOS." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Cami Calendar, Nad, Stations, Pasitea et Bilbary, sur iOS, iPadOS et macOS." } }
       }
     },
-    "privacy.site_label": {
+    "privacy.site.label": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "This website" } },
+        "en": { "stringUnit": { "state": "translated", "value": "This site" } },
         "fr": { "stringUnit": { "state": "translated", "value": "Ce site" } }
       }
     },
-    "privacy.site_value": {
+    "privacy.site.value": {
       "localizations": {
-        "en": { "stringUnit": { "state": "translated", "value": "No cookies, no analytics, nothing loaded from third parties." } },
-        "fr": { "stringUnit": { "state": "translated", "value": "Aucun cookie, aucun outil de suivi, rien de chargé depuis des tiers." } }
+        "en": { "stringUnit": { "state": "translated", "value": "No cookies, no analytics, no third-party requests." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Aucun cookie, aucun outil de mesure d’audience, aucune requête tierce." } }
       }
     },
-    "privacy.questions_label": {
+    "privacy.questions.label": {
       "localizations": {
         "en": { "stringUnit": { "state": "translated", "value": "Questions" } },
         "fr": { "stringUnit": { "state": "translated", "value": "Questions" } }
+      }
+    },
+    "og.privacy_subtitle": {
+      "localizations": {
+        "en": { "stringUnit": { "state": "translated", "value": "No tracking, no analytics, no cookies, no data sold." } },
+        "fr": { "stringUnit": { "state": "translated", "value": "Aucun suivi, aucune mesure d’audience, aucun cookie, aucune donnée revendue." } }
       }
     }
   }

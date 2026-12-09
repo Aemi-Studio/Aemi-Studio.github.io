@@ -30,7 +30,7 @@ struct ProjectPage: Page {
         } content: {
             HTMLFlow.div(classes: .class(StudioClasses.appHead)) {
                 HTMLFlow.img(src: project.icon, alt: "", width: 96, height: 96, .fetchPriority(.high))
-                appHeaderText(isFR: isFR)
+                appHeaderText()
             }
 
             HTMLFlow.p { project.body.text(for: locale) }
@@ -61,7 +61,7 @@ struct ProjectPage: Page {
 
             if !project.media.isEmpty {
                 HTMLFlow.div(classes: .class(StudioClasses.shots)) {
-                    SiteScrollRail(label: isFR ? "Captures d’écran" : "Screenshots") {
+                    SiteScrollRail(label: .localized(.a11yScreenshots)) {
                         HTMLListItems.forEach(project.media) { item in
                             HTMLListItems.li {
                                 switch item {
@@ -87,17 +87,17 @@ struct ProjectPage: Page {
             }
 
             if !project.team.isEmpty {
-                SiteLedgerSection(id: "team", title: isFR ? "Équipe" : "Team") {
+                SiteLedgerSection(id: "team", title: .localized(.secTeam)) {
                     ContributorsGrid(credits: project.team)
                 }
             }
             if !project.earlierContributors.isEmpty {
-                SiteLedgerSection(id: "earlier", title: isFR ? "Contributeurs initiaux" : "Earlier contributors") {
+                SiteLedgerSection(id: "earlier", title: .localized(.secEarlier)) {
                     ContributorsGrid(credits: project.earlierContributors)
                 }
             }
             if !project.contributors.isEmpty {
-                SiteLedgerSection(id: "contributors", title: isFR ? "Contributeurs" : "Contributors") {
+                SiteLedgerSection(id: "contributors", title: .localized(.secContributors)) {
                     ContributorsGrid(credits: project.contributors)
                 }
             }
@@ -106,7 +106,7 @@ struct ProjectPage: Page {
         }
     }
 
-    private func appHeaderText(isFR: Bool) -> HTMLFlow {
+    private func appHeaderText() -> HTMLFlow {
         HTMLFlow.div {
             HTMLFlow.div(classes: .class(StudioClasses.appTitleRow)) {
                 HTMLFlow.h1 { project.name }
@@ -120,12 +120,12 @@ struct ProjectPage: Page {
             HTMLFlow.p { project.subtitle.text(for: locale) }
             if let partner = project.partnerName, let url = project.partnerURL {
                 HTMLFlow.p(classes: .class(StudioClasses.appPartner)) {
-                    isFR ? "En partenariat avec " : "In partnership with "
+                    Text(.studioPartnerPrefix)
                     HTMLPhrasing.a(href: url) { partner }
                     "."
                 }
             } else if project.isAcademyLab {
-                StudioFooter.academyNote(isFR: isFR, plural: false, classes: .class(StudioClasses.appPartner))
+                StudioFooter.academyNote(plural: false, classes: .class(StudioClasses.appPartner))
             }
         }
     }
