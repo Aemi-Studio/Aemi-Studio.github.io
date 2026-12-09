@@ -21,6 +21,8 @@ internal import Esperluette
     "section-note",
     "footnotes",
     "studio-footer",
+    "footer-links",
+    "footer-meta",
     "privacy-big",
     "privacy-dl",
     "visually-hidden"

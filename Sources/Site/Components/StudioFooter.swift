@@ -7,12 +7,16 @@ struct StudioFooter: ScopedView {
         let privacyPath = isFR ? "/fr/privacy" : "/privacy"
 
         return HTMLFlow.footer(classes: .class(StudioClasses.studioFooter)) {
-            HTMLFlow.a(href: homePath) { Text(.navApps) }
-            HTMLFlow.a(href: "\(homePath)#lab") { Text(.navLab) }
-            HTMLFlow.a(href: privacyPath) { Text(.navPrivacy) }
-            HTMLFlow.a(href: "https://github.com/Aemi-Studio") { Text(.navOss) }
-            HTMLFlow.a(href: "mailto:public@aemi.studio") { "public@aemi.studio" }
-            HTMLFlow.span { "© Aemi Studio" }
+            HTMLFlow.div(classes: .class(StudioClasses.footerLinks)) {
+                HTMLFlow.a(href: homePath) { Text(.navApps) }
+                HTMLFlow.a(href: "\(homePath)#lab") { Text(.navLab) }
+                HTMLFlow.a(href: privacyPath) { Text(.navPrivacy) }
+                HTMLFlow.a(href: "https://github.com/Aemi-Studio") { Text(.navOss) }
+            }
+            HTMLFlow.div(classes: .class(StudioClasses.footerMeta)) {
+                HTMLFlow.a(href: "mailto:public@aemi.studio") { "public@aemi.studio" }
+                HTMLFlow.span { "© Aemi Studio" }
+            }
         }
     }
 

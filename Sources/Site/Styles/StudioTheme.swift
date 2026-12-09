@@ -94,18 +94,39 @@ enum StudioTheme {
                     }
                     .rule(.class(StudioClasses.appRow)) {
                         .position(.relative)
+                            .zIndex(0)
                             .display(.grid)
                             .gridTemplateColumns(.length(.rem(3.25)), .length(.fr(1)), .length(.auto))
                             .gap(.column, .var(ThemeVars.space4))
                             .alignItems(.center)
                             .padding(.block, .rem(0.65))
-                            .firstChild { .padding(.blockStart, .zero) }
+                            .padding(.inline, .rem(0.65))
+                            .margin(.inline, .rem(-0.65))
+                            .borderRadius(.px(11))
+                            .transition("background-color", .ms(150), .ease)
+                            .supports(.supportsCornerShape(.squircle)) {
+                                .cornerShape(.superellipse(1.65)).borderRadius(.px(14))
+                            }
+                            .firstChild { .padding(.blockStart, .rem(0.4)) }
                             .adjacentSibling(.class(StudioClasses.appRow)) {
-                                .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
+                                .before {
+                                    .content(.string(""))
+                                        .position(.absolute)
+                                        .inset(.blockStart, .px(0))
+                                        .inset(.inline, .rem(0.65))
+                                        .height(.px(1))
+                                        .background(.var(ThemeVars.rule))
+                                        .pointerEvents(.none)
+                                }
                             }
                             .descendant(.element("img")) {
                                 CSSRuleItem.width(.rem(3.25)).height(.rem(3.25))
                                 iconShadow(y: 1, blur: 2, alpha: "0.08")
+                            }
+                            .media(.raw("(hover:hover)")) {
+                                .hover {
+                                    .custom("background-color", "color-mix(in oklab,var(--fg) 6%,transparent)")
+                                }
                             }
                     }
                     .rule(.class(StudioClasses.appTitle), .class(StudioClasses.appStatus)) {
@@ -209,9 +230,7 @@ enum StudioTheme {
                             .margin(.zero)
                             .listStyleNone()
                             .child(.element("li")) {
-                                .flexNone()
-                                    .scrollSnapAlign(.start)
-                                    .lastChild { .scrollSnapAlign(.end) }
+                                .flexNone().scrollSnapAlign(.start)
                             }
                     }
                     .rule(.class(StudioClasses.people)) {
@@ -238,7 +257,9 @@ enum StudioTheme {
                     }
                     .rule(.class(StudioClasses.studioFooter)) {
                         flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space4)
-                        CSSRuleItem.margin(.blockStart, .var(ThemeVars.space7))
+                        CSSRuleItem.justifyContent(.spaceBetween)
+                            .alignItems(.baseline)
+                            .margin(.blockStart, .var(ThemeVars.space7))
                             .fontSize(.rem(0.8125))
                             .color(.var(ThemeVars.muted))
                             .descendant(.element("a")) {
@@ -246,7 +267,10 @@ enum StudioTheme {
                                     .transition("color", .ms(140), .ease)
                                     .hover { .color(.var(ThemeVars.fg)) }
                             }
-                            .child(.element("span").lastChild) { .margin(.inlineStart, .auto) }
+                    }
+                    .rule(.class(StudioClasses.footerLinks), .class(StudioClasses.footerMeta)) {
+                        flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space4)
+                        CSSRuleItem.alignItems(.baseline)
                     }
                     .rule(.class(StudioClasses.privacyBig)) { displayHeading(lineHeight: 1.1, weight: .medium) }
                     .rule(.class(StudioClasses.privacyDl)) {

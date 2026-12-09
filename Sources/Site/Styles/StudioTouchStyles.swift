@@ -15,8 +15,8 @@ enum StudioTouchStyles {
         AemiCSS.StyleSheet {
             .layer(.touch) {
                 .media(touchQuery) {
-                    .rule(.class(ThemeClasses.page)) { .paddingBlock(.var(ThemeVars.space5), .var(ThemeVars.space7)) }
-                        .rule(.class(ThemeClasses.masthead)) {
+                    .rule(.class(ThemeClasses.page)) { .paddingBlock(.zero, .var(ThemeVars.space7)) }
+                        .rule(.class(ProgressiveBlur.mastheadInner)) {
                             .alignItems(.center)
                                 .flexWrap(.wrap)
                                 .gap(.column, .var(ThemeVars.space3))
@@ -40,6 +40,12 @@ enum StudioTouchStyles {
                                 .gridTemplateColumns(.length(.rem(2.75)), .minmax(.zero, .fr(1)), .length(.auto))
                                 .gap(.column, .var(ThemeVars.space3))
                                 .padding(.block, .rem(0.7))
+                                .padding(.inline, .zero)
+                                .margin(.inline, .zero)
+                                .borderRadius(.zero)
+                                .adjacentSibling(.class(StudioClasses.appRow)) {
+                                    .before { .inset(.inline, .zero) }
+                                }
                                 .descendant(.element("img")) { .width(.rem(2.75)).height(.rem(2.75)) }
                         }
                         .rule(.class(StudioClasses.appTitle).after) {
@@ -59,11 +65,26 @@ enum StudioTouchStyles {
                             .height(.rem(15))
                         }
                         .rule(.class(StudioClasses.studioFooter)) {
-                            .gap(.zero, .var(ThemeVars.space3))
+                            .display(.grid).gap(.var(ThemeVars.space3))
+                        }
+                        .rule(.class(StudioClasses.footerLinks)) {
+                            .gap(.rem(0.25), .var(ThemeVars.space4))
+                                .margin(.inline, .rem(-0.35))
                                 .descendant(.element("a")) {
                                     touchInlineLink
-                                    CSSRuleItem.minSize(.inline, .px(44))
+                                    CSSRuleItem.padding(.inline, .rem(0.35))
                                 }
+                        }
+                        .rule(.class(StudioClasses.footerMeta)) {
+                            .justifyContent(.spaceBetween)
+                                .alignItems(.center)
+                                .gap(.var(ThemeVars.space3))
+                                .padding(.blockStart, .var(ThemeVars.space2))
+                                .custom(
+                                    "border-block-start",
+                                    "1px solid color-mix(in oklab,var(--rule) 60%,transparent)"
+                                )
+                                .descendant(.element("a")) { touchInlineLink }
                         }
                         .rule(.class(StudioClasses.privacyDl)) {
                             .gridTemplateColumns(.length(.fr(1)))
