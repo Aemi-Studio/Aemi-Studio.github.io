@@ -1,0 +1,247 @@
+internal import Esperluette
+
+enum StudioTheme {
+    private static let displayTitleSize = CSSLength.clamp(
+        min: .rem(1.75),
+        preferred: .calc(.rem(1.2) + .vw(2.4)),
+        max: .rem(2.75)
+    )
+
+    private static func iconShadow(y: Double, blur: Double, alpha: String) -> CSSRuleItem {
+        CSSRuleItem.filter(
+            .shadow(x: .zero, y: .zero, blur: .px(0.5), color: .literal("rgb(0 0 0/0.22)")),
+            .shadow(x: .zero, y: .px(y), blur: .px(blur), color: .literal("rgb(0 0 0/\(alpha))"))
+        )
+    }
+
+    private static let hoverRevealUnderline: CSSRuleItem =
+        CSSRuleItem.textDecoration(.underline)
+        .textDecorationColor(.transparent)
+        .textUnderlineOffset(.em(0.2))
+        .transition("text-decoration-color", .ms(140), .ease)
+
+    private static let inlineAccentLink: CSSRuleItem =
+        CSSRuleItem.textDecorationColor(.var(ThemeVars.faint))
+        .textUnderlineOffset(.em(0.2))
+        .transition("text-decoration-color", .ms(140), .ease)
+        .hover { .textDecorationColor(.var(ThemeVars.fg)) }
+
+    private static func displayHeading(lineHeight: Double, weight: CSSTypographyValue.FontWeight? = nil) -> CSSRuleItem
+    {
+        var base = CSSRuleItem.fontFamily(.var(ThemeVars.fontDisplay))
+            .fontSize(displayTitleSize)
+            .letterSpacing(.em(-0.025))
+            .lineHeight(.unitless(lineHeight))
+        if let weight { base = base.fontWeight(weight) }
+        return base
+    }
+
+    private static func flexWrapRow(
+        gapBlock: CSSVariable<CSSLength>,
+        gapInline: CSSVariable<CSSLength>
+    ) -> CSSRuleItem {
+        CSSRuleItem.display(.flex)
+            .flexWrap(.wrap)
+            .gap(.var(gapBlock), .var(gapInline))
+    }
+
+    static func appHeadGrid(iconRem: Double, gapVar: CSSVariable<CSSLength>) -> CSSRuleItem {
+        CSSRuleItem.gridTemplateColumns(.length(.rem(iconRem)), .length(.fr(1)))
+            .gap(.var(gapVar))
+            .descendant(.element("img")) { .width(.rem(iconRem)).height(.rem(iconRem)) }
+    }
+
+    static let styleSheet: AemiCSS.StyleSheet = ThemeStyleSheet.base + overrides + StudioTouchStyles.sheet
+
+    private static let overrides = AemiCSS.StyleSheet {
+        .fontFace(family: "Inter Display Web", url: "/assets/fonts/InterDisplay-Bold.woff2", weight: .bold)
+            .fontFace(
+                family: "Inter Display Web",
+                url: "/assets/fonts/InterDisplay-ExtraLight.woff2",
+                weight: .extraLight
+            )
+
+            .layer(.base) {
+                .rule(.element("p") >> .element("a"), .element("dd") >> .element("a")) { inlineAccentLink }
+            }
+
+            .layer(.overrides) {
+                .rule(.class(StudioClasses.wordmark)) {
+                    .fontFamily(.var(ThemeVars.fontDisplay))
+                        .fontSize(.rem(1.5))
+                        .lineHeight(.unitless(0.9))
+                        .letterSpacing(.em(-0.04))
+                        .textDecoration(.none)
+                        .whiteSpace(.nowrap)
+                }
+                .rule(.class(StudioClasses.wmA)) { .fontWeight(.bold) }
+                .rule(.class(StudioClasses.wmB)) { .fontWeight(.extraLight).letterSpacing(.em(-0.03)) }
+                .rule(.class(StudioClasses.lede)) {
+                    .color(.var(ThemeVars.muted))
+                        .maxWidth(.em(34))
+                        .marginBlockEnd(.var(ThemeVars.space6))
+                }
+                .rule(.class(StudioClasses.appRow)) {
+                    .position(.relative)
+                        .display(.grid)
+                        .gridTemplateColumns(.length(.rem(3.25)), .length(.fr(1)), .length(.auto))
+                        .columnGap(.var(ThemeVars.space4))
+                        .alignItems(.center)
+                        .paddingBlock(.rem(0.65))
+                        .firstChild { .paddingBlockStart(.zero) }
+                        .adjacentSibling(.class(StudioClasses.appRow)) {
+                            .borderBlockStart(.px(1), .solid, .var(ThemeVars.rule))
+                        }
+                        .descendant(.element("img")) {
+                            CSSRuleItem.width(.rem(3.25)).height(.rem(3.25))
+                            iconShadow(y: 1, blur: 2, alpha: "0.08")
+                        }
+                }
+                .rule(.class(StudioClasses.appTitle), .class(StudioClasses.appStatus)) {
+                    hoverRevealUnderline
+                    CSSRuleItem.hover { .textDecorationColor(.var(ThemeVars.faint)) }
+                }
+                .rule(.class(StudioClasses.appTitle)) { .display(.block).fontWeight(.medium) }
+                .rule(.class(StudioClasses.appDesc), .class(StudioClasses.personRole)) {
+                    .display(.block)
+                        .color(.var(ThemeVars.muted))
+                        .fontSize(.rem(0.8125))
+                }
+                .rule(.class(StudioClasses.appStatus)) {
+                    .position(.relative)
+                        .zIndex(1)
+                        .fontSize(.rem(0.8125))
+                        .color(.var(ThemeVars.fg))
+                        .whiteSpace(.nowrap)
+                }
+                .rule(.class(StudioClasses.appHead), .class(StudioClasses.privacyDl)) { .display(.grid) }
+                .rule(.class(StudioClasses.appHead)) {
+                    appHeadGrid(iconRem: 6, gapVar: ThemeVars.space5)
+                    CSSRuleItem.alignItems(.center)
+                        .descendant(.element("img")) { iconShadow(y: 2, blur: 6, alpha: "0.1") }
+                        .descendant(.element("h1")) { displayHeading(lineHeight: 1) }
+                        .descendant(.element("p")) { .color(.var(ThemeVars.muted)).marginBlockStart(.rem(0.25)) }
+                        .adjacentSibling(.element("p")) { .marginBlockStart(.var(ThemeVars.space5)) }
+                }
+                .rule(.class(StudioClasses.appTitleRow)) {
+                    flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space3)
+                    CSSRuleItem.alignItems(.baseline)
+                }
+                .rule(.class(StudioClasses.appBadge)) {
+                    .fontSize(.rem(0.75))
+                        .fontWeight(.medium)
+                        .letterSpacing(.var(ThemeVars.trackSmall))
+                        .color(.var(ThemeVars.muted))
+                        .border(.px(1), .solid, .var(ThemeVars.rule))
+                        .borderRadius(.px(999))
+                        .padding(.rem(0.15), .rem(0.6))
+                        .transform(.translateY(.em(-0.18)))
+                }
+                .rule(
+                    .class(StudioClasses.appPartner),
+                    .class(StudioClasses.sectionNote),
+                    .class(StudioClasses.footnotes)
+                ) {
+                    .fontSize(.rem(0.8125))
+                        .color(.var(ThemeVars.muted))
+                }
+                .rule(.class(StudioClasses.appPartner), .class(StudioClasses.sectionNote)) {
+                    .descendant(.element("a")) {
+                        CSSRuleItem.color(.var(ThemeVars.fg))
+                        inlineAccentLink
+                    }
+                }
+                .rule(.class(StudioClasses.appPartner)) { .marginBlockStart(.var(ThemeVars.space2)) }
+                .rule(.class(StudioClasses.sectionNote)) { .marginBlockStart(.var(ThemeVars.space3)) }
+                .rule(.class(StudioClasses.buttons)) {
+                    flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space2)
+                    CSSRuleItem.alignItems(.center).marginBlock(.var(ThemeVars.space4), .var(ThemeVars.space6))
+                }
+                .rule(.class(StudioClasses.shots)) { .marginBlock(.var(ThemeVars.space2), .var(ThemeVars.space6)) }
+                .rule(.class(StudioClasses.shots) >> .element("img"), .class(StudioClasses.shots) >> .element("video"))
+                {
+                    .display(.block)
+                        .height(.rem(20))
+                        .width(.auto)
+                        .maxWidth(.none)
+                        .borderRadius(.px(12))
+                        .border(.px(1), .solid, .var(ThemeVars.rule))
+                        .supports(.supportsCornerShape(.squircle)) {
+                            .cornerShape(.superellipse(1.65))
+                                .borderRadius(.px(15))
+                        }
+                }
+                .rule(.class(ThemeClasses.railTrack)) {
+                    .display(.flex)
+                        .alignItems(.center)
+                        .gap(.var(ThemeVars.space3))
+                        .padding(.zero)
+                        .margin(.zero)
+                        .listStyleNone()
+                        .child(.element("li")) {
+                            .flexNone()
+                                .scrollSnapAlign(.start)
+                                .lastChild { .scrollSnapAlign(.end) }
+                        }
+                }
+                .rule(.class(StudioClasses.people)) {
+                    .display(.grid)
+                        .gridTemplateColumns(.repeatAutoFill(.rem(14), .fr(1)))
+                        .gap(.var(ThemeVars.space4), .var(ThemeVars.space5))
+                }
+                .rule(.class(StudioClasses.person)) {
+                    .display(.flex)
+                        .gap(.var(ThemeVars.space3))
+                        .alignItems(.center)
+                        .textDecoration(.none)
+                        .minBlockSize(.px(44))
+                        .descendant(.element("strong")) { hoverRevealUnderline }
+                        .hover { .descendant(.element("strong")) { .textDecorationColor(.var(ThemeVars.faint)) } }
+                        .descendant(.element("img")) { .width(.rem(2.5)).height(.rem(2.5)).borderRadius(.percent(50)) }
+                }
+                .rule(.class(StudioClasses.footnotes)) {
+                    .marginBlockStart(.var(ThemeVars.space7))
+                        .paddingBlockStart(.var(ThemeVars.space3))
+                        .borderBlockStart(.px(1), .solid, .var(ThemeVars.rule))
+                }
+                .rule(.class(StudioClasses.studioFooter)) {
+                    flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space4)
+                    CSSRuleItem.marginBlockStart(.var(ThemeVars.space7))
+                        .fontSize(.rem(0.8125))
+                        .color(.var(ThemeVars.muted))
+                        .descendant(.element("a")) {
+                            .textDecoration(.none)
+                                .transition("color", .ms(140), .ease)
+                                .hover { .color(.var(ThemeVars.fg)) }
+                        }
+                        .child(.element("span").lastChild) { .marginInlineStart(.auto) }
+                }
+                .rule(.class(StudioClasses.privacyBig)) { displayHeading(lineHeight: 1.1, weight: .medium) }
+                .rule(.class(StudioClasses.privacyDl)) {
+                    .gridTemplateColumns(.length(.rem(7.5)), .length(.fr(1)))
+                        .gap(.var(ThemeVars.space3), .var(ThemeVars.space5))
+                        .marginBlockStart(.var(ThemeVars.space6))
+                        .descendant(.element("dt")) { .color(.var(ThemeVars.muted)) }
+                }
+                .rule(.class(StudioClasses.sym), preserved: true) {
+                    .display(.inlineBlock)
+                        .height(.em(0.76))
+                        .width(.auto)
+                        .verticalAlign(.em(-0.06))
+                        .marginInlineStart(.em(0.22))
+                        .flexNone()
+                }
+                .rule(.class(StudioClasses.visuallyHidden)) {
+                    .position(.absolute)
+                        .width(.px(1))
+                        .height(.px(1))
+                        .padding(.zero)
+                        .margin(.px(-1))
+                        .overflow(.hidden)
+                        .clipPath(.inset(.percent(50)))
+                        .whiteSpace(.nowrap)
+                        .borderNone()
+                }
+            }
+    }
+}
