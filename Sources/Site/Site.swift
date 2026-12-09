@@ -15,6 +15,7 @@ struct AemiStudioSite: Site {
             $0.defaultLocale = .english
             $0.supportedLocales = [.english, .french]
             $0.hosting = .cloudflarePages
+            $0.agentDiscovery = StudioAgentDiscovery.config
         }
     }
 
@@ -35,7 +36,7 @@ struct AemiStudioSite: Site {
         SiteArtifact.copyItem(source: "favicon.ico", destination: "favicon.ico")
         SiteArtifact.copyItem(source: "favicon.svg", destination: "favicon.svg")
         SiteArtifact.copyItem(source: "apple-touch-icon.png", destination: "apple-touch-icon.png")
-        SiteArtifact.copyItem(source: ".well-known", destination: ".well-known")
+        SiteArtifact.mergeDirectory(source: ".well-known", destination: ".well-known")
         SiteArtifact.openGraph(StudioOpenGraph.cards(in: context))
     }
 }
