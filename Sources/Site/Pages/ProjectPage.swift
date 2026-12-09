@@ -108,8 +108,9 @@ struct ProjectPage: Page {
 
     private func appHeaderText() -> HTMLFlow {
         HTMLFlow.div {
-            HTMLFlow.div(classes: .class(StudioClasses.appTitleRow)) {
-                HTMLFlow.h1 { project.name }
+            HTMLFlow.h1 { project.name }
+            HTMLFlow.div(classes: .class(StudioClasses.appSubRow)) {
+                HTMLFlow.p { project.subtitle.text(for: locale) }
                 if project.isSoon {
                     HTMLFlow.span(classes: .class(StudioClasses.appBadge)) {
                         Text(.studioSoon)
@@ -117,7 +118,6 @@ struct ProjectPage: Page {
                     }
                 }
             }
-            HTMLFlow.p { project.subtitle.text(for: locale) }
             if let partner = project.partnerName, let url = project.partnerURL {
                 HTMLFlow.p(classes: .class(StudioClasses.appPartner)) {
                     Text(.studioPartnerPrefix)

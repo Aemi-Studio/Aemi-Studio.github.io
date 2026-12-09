@@ -128,9 +128,11 @@ enum StudioTheme {
                             .descendant(.element("p")) { .color(.var(ThemeVars.muted)).margin(.blockStart, .rem(0.25)) }
                             .adjacentSibling(.element("p")) { .margin(.blockStart, .var(ThemeVars.space5)) }
                     }
-                    .rule(.class(StudioClasses.appTitleRow)) {
+                    .rule(.class(StudioClasses.appSubRow)) {
                         flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space3)
                         CSSRuleItem.alignItems(.center)
+                            .margin(.blockStart, .rem(0.25))
+                            .descendant(.element("p")) { .margin(.zero) }
                     }
                     .rule(.class(StudioClasses.appBadge)) {
                         .display(.inlineFlex)

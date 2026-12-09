@@ -10,7 +10,7 @@ internal import Esperluette
     "app-desc",
     "app-status",
     "app-head",
-    "app-title-row",
+    "app-sub-row",
     "app-badge",
     "app-partner",
     "buttons",
