@@ -19,12 +19,19 @@ struct StudioHeader: ScopedView {
         let isFR = scope.route.locale.languageCode == "fr"
         let homePath = isFR ? "/fr/" : "/"
         let privacyPath = isFR ? "/fr/privacy" : "/privacy"
+        let isPrivacy = scope.route.path == "/privacy" || scope.route.path == "/fr/privacy"
         return TupleView(
             StudioWordmark(href: homePath),
             Element("nav") {
                 Link(href: "\(homePath)#apps") { LocalizedText(.navApps) }
                 Link(href: "\(homePath)#lab") { LocalizedText(.navLab) }
-                Link(href: privacyPath) { LocalizedText(.navPrivacy) }
+                if isPrivacy {
+                    Element("a", attributes: [("href", privacyPath), ("aria-current", "page")]) {
+                        LocalizedText(.navPrivacy)
+                    }
+                } else {
+                    Link(href: privacyPath) { LocalizedText(.navPrivacy) }
+                }
                 Link(href: alternatePath) { LocalizedText(.navLangOther) }
             }.aria("label", "Site")
         )

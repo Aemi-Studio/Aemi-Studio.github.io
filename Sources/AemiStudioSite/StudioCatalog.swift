@@ -21,6 +21,11 @@ struct Credit: Sendable, Hashable {
     let role: Bilingual
 }
 
+enum AppMedia: Sendable, Hashable {
+    case image(src: String, width: Int, height: Int)
+    case video(webm: String, mp4: String)
+}
+
 struct StudioProject: Sendable, Hashable {
     enum Section: Sendable, Hashable { case apps, lab }
 
@@ -40,7 +45,7 @@ struct StudioProject: Sendable, Hashable {
     let testFlightURL: String?
     let githubRepo: String?
     let githubURL: String?
-    let screenshots: [String]
+    let media: [AppMedia]
     let team: [Credit]
     let earlierContributors: [Credit]
     let contributors: [Credit]
@@ -98,7 +103,7 @@ enum StudioCatalog {
             testFlightURL: "https://testflight.apple.com/join/9CWelfzJ",
             githubRepo: "Aemi-Studio/Cami",
             githubURL: "https://github.com/Aemi-Studio/Cami",
-            screenshots: [],
+            media: [],
             team: [],
             earlierContributors: [],
             contributors: [Credit(personID: "guco", role: Bilingual(en: "Developer & designer", fr: "Développeur & designer"))]
@@ -126,7 +131,17 @@ enum StudioCatalog {
             testFlightURL: "https://testflight.apple.com/join/WtcmUa6d",
             githubRepo: "Aemi-Studio/Nad",
             githubURL: "https://github.com/Aemi-Studio/Nad",
-            screenshots: (1 ... 5).map { "/assets/images/attachment/nad/Capture-\($0).webp" },
+            media: (1 ... 19).map { idx in
+                let dims: (Int, Int) =
+                    switch idx {
+                    case 5: (2137, 4623)
+                    case 1 ... 10: (1290, 2796)
+                    case 11 ... 16: (2732, 2048)
+                    case 17: (2732, 2049)
+                    default: (2880, 1800)
+                    }
+                return .image(src: "/assets/images/attachment/nad/Capture-\(idx).webp", width: dims.0, height: dims.1)
+            },
             team: [],
             earlierContributors: [],
             contributors: [Credit(personID: "guco", role: Bilingual(en: "Developer & designer", fr: "Développeur & designer"))]
@@ -154,7 +169,7 @@ enum StudioCatalog {
             testFlightURL: "https://testflight.apple.com/join/uzevY3vq",
             githubRepo: nil,
             githubURL: nil,
-            screenshots: [],
+            media: [],
             team: [
                 Credit(personID: "guco", role: Bilingual(en: "Lead developer & lead designer", fr: "Lead développeur & lead designer"))
             ],
@@ -190,7 +205,20 @@ enum StudioCatalog {
             testFlightURL: "https://testflight.apple.com/join/OFtGX8Oy",
             githubRepo: nil,
             githubURL: "https://github.com/Aemi-Studio/Pasitea",
-            screenshots: [],
+            media: [
+                .image(src: "/assets/images/attachment/pasitea/Capture_1.webp", width: 1170, height: 2532),
+                .image(src: "/assets/images/attachment/pasitea/Capture_2.webp", width: 1170, height: 2532),
+                .image(src: "/assets/images/attachment/pasitea/Capture_3.webp", width: 1170, height: 2532),
+                .image(src: "/assets/images/attachment/pasitea/Capture_4.webp", width: 1170, height: 2532),
+                .video(
+                    webm: "/assets/images/attachment/pasitea/Capture_5.webm",
+                    mp4: "/assets/images/attachment/pasitea/Capture_5.mp4"
+                ),
+                .image(src: "/assets/images/attachment/pasitea/Capture_6.webp", width: 1170, height: 2532),
+                .image(src: "/assets/images/attachment/pasitea/Capture_7.webp", width: 1170, height: 2532),
+                .image(src: "/assets/images/attachment/pasitea/Capture_8.webp", width: 1170, height: 2532),
+                .image(src: "/assets/images/attachment/pasitea/Capture_9.webp", width: 1170, height: 2532)
+            ],
             team: [],
             earlierContributors: [],
             contributors: [
@@ -224,7 +252,9 @@ enum StudioCatalog {
             testFlightURL: "https://testflight.apple.com/join/CRZpt2m3",
             githubRepo: nil,
             githubURL: "https://github.com/Aemi-Studio/Bilbary",
-            screenshots: [],
+            media: (1 ... 17).map { idx in
+                .image(src: "/assets/images/attachment/bilbary/capture_\(idx).webp", width: 2611, height: 1890)
+            },
             team: [],
             earlierContributors: [],
             contributors: [

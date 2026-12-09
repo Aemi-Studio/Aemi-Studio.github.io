@@ -118,14 +118,22 @@ struct AemiStudioSiteCLI: ParsableCommand {
 
     private func copyStaticAssets(root: String, output: String) throws {
         let fm = FileManager.default
-        let copies: [(String, String)] = [
-            ("\(root)/assets", "\(output)/assets"),
-            ("\(root)/favicon.ico", "\(output)/favicon.ico"),
-            ("\(root)/.well-known", "\(output)/.well-known")
-        ]
-        for (src, dst) in copies where fm.fileExists(atPath: src) {
+        let assetsSrc = "\(root)/assets"
+        let assetsDst = "\(output)/assets"
+        if fm.fileExists(atPath: assetsSrc) {
+            try fm.createDirectory(atPath: assetsDst, withIntermediateDirectories: true)
+            for item in try fm.contentsOfDirectory(atPath: assetsSrc) {
+                let src = "\(assetsSrc)/\(item)"
+                let dst = "\(assetsDst)/\(item)"
+                if fm.fileExists(atPath: dst) { try fm.removeItem(atPath: dst) }
+                try fm.copyItem(atPath: src, toPath: dst)
+            }
+        }
+        for name in ["favicon.ico", ".well-known"] {
+            let src = "\(root)/\(name)"
+            let dst = "\(output)/\(name)"
+            guard fm.fileExists(atPath: src) else { continue }
             if fm.fileExists(atPath: dst) { try fm.removeItem(atPath: dst) }
-            try fm.createDirectory(atPath: URL(fileURLWithPath: dst).deletingLastPathComponent().path, withIntermediateDirectories: true)
             try fm.copyItem(atPath: src, toPath: dst)
         }
     }

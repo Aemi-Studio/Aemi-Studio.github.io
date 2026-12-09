@@ -1,17 +1,22 @@
 internal import Esperluette
 internal import EsperluetteTheme
+internal import Foundation
 
 struct StudioHomePage: Page {
     static let routePath = "/"
     let locale: LocaleIdentifier
 
     var metadata: PageMetadata {
-        PageMetadata(
+        let orgLD = """
+        {"@context":"https://schema.org","@type":"Organization","name":"Aemi Studio","url":"https://aemi.studio","email":"mailto:public@aemi.studio","sameAs":["https://github.com/Aemi-Studio"],"founder":{"@type":"Person","name":"Guillaume Coquard","url":"https://gcqd.fr"}}
+        """
+        return PageMetadata(
             title: "Aemi Studio",
             description: locale.languageCode == "fr"
                 ? "Un side project sans but lucratif\u{202F}: de petites apps soignées pour iPhone, iPad et Mac."
                 : "A non-profit side project making small, careful apps for iPhone, iPad and Mac.",
-            openGraphImage: "https://aemi.studio/assets/images/home.opengraph.jpg"
+            openGraphImage: "https://aemi.studio/assets/images/home.opengraph.jpg",
+            jsonLD: [orgLD]
         )
     }
 
@@ -77,10 +82,15 @@ struct StudioProjectPage: Page {
     let locale: LocaleIdentifier
 
     var metadata: PageMetadata {
-        PageMetadata(
+        let desc = project.subtitle.text(for: locale).replacingOccurrences(of: "\"", with: "\\\"")
+        let appLD = """
+        {"@context":"https://schema.org","@type":"SoftwareApplication","name":"\(project.name)","description":"\(desc)","applicationCategory":"UtilitiesApplication","operatingSystem":"iOS, iPadOS, macOS","url":"https://aemi.studio\(project.path(for: locale))","author":{"@type":"Organization","name":"Aemi Studio","url":"https://aemi.studio"}}
+        """
+        return PageMetadata(
             title: "\(project.name) · Aemi Studio",
             description: project.subtitle.text(for: locale),
-            openGraphImage: "https://aemi.studio/assets/images/\(project.slug).opengraph.jpg"
+            openGraphImage: "https://aemi.studio/assets/images/\(project.slug).opengraph.jpg",
+            jsonLD: [appLD]
         )
     }
 
@@ -145,20 +155,25 @@ struct StudioProjectPage: Page {
                 }
             }
 
-            if !project.screenshots.isEmpty {
+            if !project.media.isEmpty {
                 Element("div", classes: [StudioStyles.shots]) {
-                    ForEach(project.screenshots) { src in
-                        Element("img", attributes: [("src", src), ("alt", ""), ("width", "144"), ("height", "312"), ("loading", "lazy")])
-                    }
-                }
-            }
-
-            if let partner = project.partnerName, let url = project.partnerURL {
-                LedgerSection(id: "partner", title: isFR ? "Partenariat" : "Partnership") {
-                    Paragraph {
-                        Text(isFR ? "En partenariat avec " : "In partnership with ")
-                        Link(partner, href: url)
-                        Text(".")
+                    ScrollRail(label: isFR ? "Captures d’écran" : "Screenshots") {
+                        ForEach(project.media) { item in
+                            Element("li") {
+                                switch item {
+                                case .image(let src, let w, let h):
+                                    Element("img", attributes: [
+                                        ("src", src), ("alt", ""),
+                                        ("width", "\(w)"), ("height", "\(h)"),
+                                        ("loading", "lazy")
+                                    ])
+                                case .video(let webm, let mp4):
+                                    RawHTML(
+                                        #"<video controls muted loop playsinline preload="metadata" aria-label="\#(project.name) preview"><source src="\#(webm)" type="video/webm"><source src="\#(mp4)" type="video/mp4"></video>"#
+                                    )
+                                }
+                            }
+                        }
                     }
                 }
             }
