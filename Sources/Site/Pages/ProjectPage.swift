@@ -87,23 +87,21 @@ struct ProjectPage: Page {
             }
 
             if !project.team.isEmpty {
-                SiteLedgerSection(id: "team", title: .localized(.navTeam)) {
+                SiteLedgerSection(id: "team", title: isFR ? "Équipe" : "Team") {
                     ContributorsGrid(credits: project.team)
                 }
             }
             if !project.earlierContributors.isEmpty {
-                SiteLedgerSection(id: "earlier", title: .localized(.navEarlier)) {
+                SiteLedgerSection(id: "earlier", title: isFR ? "Contributeurs initiaux" : "Earlier contributors") {
                     ContributorsGrid(credits: project.earlierContributors)
                 }
             }
             if !project.contributors.isEmpty {
-                SiteLedgerSection(id: "contributors", title: .localized(.navContributors)) {
+                SiteLedgerSection(id: "contributors", title: isFR ? "Contributeurs" : "Contributors") {
                     ContributorsGrid(credits: project.contributors)
                 }
             }
-            if project.isSoon {
-                HTMLFlow.p(classes: .class(StudioClasses.footnotes)) { Text(.studioSoonNote) }
-            }
+            if project.isSoon { StudioFooter.soonFootnote }
             StudioFooter()
         }
     }
@@ -113,7 +111,10 @@ struct ProjectPage: Page {
             HTMLFlow.div(classes: .class(StudioClasses.appTitleRow)) {
                 HTMLFlow.h1 { project.name }
                 if project.isSoon {
-                    HTMLFlow.span(classes: .class(StudioClasses.appBadge)) { Text(.studioSoon) }
+                    HTMLFlow.span(classes: .class(StudioClasses.appBadge)) {
+                        Text(.studioSoon)
+                        HTMLPhrasing.sup { "*" }
+                    }
                 }
             }
             HTMLFlow.p { project.subtitle.text(for: locale) }
@@ -123,6 +124,8 @@ struct ProjectPage: Page {
                     HTMLPhrasing.a(href: url) { partner }
                     "."
                 }
+            } else if project.isAcademyLab {
+                StudioFooter.academyNote(isFR: isFR, plural: false, classes: .class(StudioClasses.appPartner))
             }
         }
     }

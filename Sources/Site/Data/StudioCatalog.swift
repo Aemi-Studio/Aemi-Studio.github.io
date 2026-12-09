@@ -32,7 +32,10 @@ struct StudioProject: Sendable, Hashable {
 enum StudioCatalog {
     private struct RawCatalog: Decodable {
         struct RawPerson: Decodable { let id, name, url: String }
-        struct RawCredit: Decodable { let id, role: String }
+        struct RawCredit: Decodable {
+            let id: String
+            let role: Bilingual
+        }
         struct RawProject: Decodable {
             let slug, name: String
             let section: StudioProject.Section
@@ -42,25 +45,27 @@ enum StudioCatalog {
             let team, earlier, contributors: [RawCredit]?
         }
         let people: [RawPerson]
+        let studioTeam: [RawCredit]
         let projects: [RawProject]
     }
 
-    private static let roles: [String: Bilingual] = [
-        "devDesign": Bilingual(en: "Development & design", fr: "Développement & design"),
-        "design": Bilingual(en: "Design", fr: "Design"),
-        "dev": Bilingual(en: "Development", fr: "Développement")
-    ]
+    private struct Loaded: Sendable {
+        let studioTeam: [Credit]
+        let projects: [StudioProject]
+    }
 
-    static let projects: [StudioProject] = loadProjects()
-    static var apps: [StudioProject] { projects.filter { $0.section == .apps } }
-    static var lab: [StudioProject] { projects.filter { $0.section == .lab } }
+    private static let loaded: Loaded = loadAll()
+    static var studioTeam: [Credit] { loaded.studioTeam }
+    static var projects: [StudioProject] { loaded.projects }
+    static var apps: [StudioProject] { loaded.projects.filter { $0.section == .apps } }
+    static var lab: [StudioProject] { loaded.projects.filter { $0.section == .lab } }
 
-    private static func loadProjects() -> [StudioProject] {
+    private static func loadAll() -> Loaded {
         guard
             let url = Bundle.module.url(forResource: "catalog", withExtension: "json"),
             let data = try? Data(contentsOf: url),
             let raw = try? JSONDecoder().decode(RawCatalog.self, from: data)
-        else { return [] }
+        else { return Loaded(studioTeam: [], projects: []) }
 
         var peopleMap: [String: Person] = [:]
         for p in raw.people {
@@ -74,11 +79,11 @@ enum StudioCatalog {
         let resolve: ([RawCatalog.RawCredit]?) -> [Credit] = { list in
             (list ?? [])
                 .compactMap { item in
-                    guard let person = peopleMap[item.id], let role = roles[item.role] else { return nil }
-                    return Credit(person: person, role: role)
+                    guard let person = peopleMap[item.id] else { return nil }
+                    return Credit(person: person, role: item.role)
                 }
         }
-        return raw.projects.map { p in
+        let projects = raw.projects.map { p in
             StudioProject(
                 slug: p.slug,
                 routeBase: p.section == .lab ? "/lab/\(p.slug)" : "/\(p.slug)",
@@ -101,6 +106,7 @@ enum StudioCatalog {
                 contributors: resolve(p.contributors)
             )
         }
+        return Loaded(studioTeam: resolve(raw.studioTeam), projects: projects)
     }
 
     private static func mediaFor(slug: String) -> [AppMedia] {

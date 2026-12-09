@@ -1,18 +1,22 @@
 {
   "people": [
-    { "id": "guillaume", "name": "Guillaume Coquard", "url": "https://gcqd.fr" },
-    { "id": "giuseppe", "name": "Giuseppe Casillo", "url": "https://www.linkedin.com/in/giuseppe-casillo-67a04a1b9/" },
-    { "id": "mikayla", "name": "Mikayla Kim", "url": "https://www.linkedin.com/in/mikaylakim-981115/" },
-    { "id": "alessandro", "name": "Alessandro Bortoluzzi", "url": "https://www.linkedin.com/in/alessandro-bortoluzzi/" },
-    { "id": "solomiya", "name": "Solomiya Koval", "url": "https://www.linkedin.com/in/solomiya-koval-4773361b9/" },
-    { "id": "suyeon", "name": "Suyeon Cho", "url": "https://www.linkedin.com/in/suyeon-cho-790339218/" },
-    { "id": "federico", "name": "Federico Imbimbo", "url": "https://www.linkedin.com/in/federico-imbimbo/" },
-    { "id": "mario", "name": "Mario Cantalupo", "url": "https://www.linkedin.com/in/mario-cantalupo/" },
-    { "id": "vito", "name": "Vito Borrelli", "url": "https://www.linkedin.com/in/vito-borrelli/" },
-    { "id": "raffaele", "name": "Raffaele Siciliano", "url": "https://www.linkedin.com/in/raffaele-siciliano/" },
-    { "id": "maria", "name": "Maria Smirnova", "url": "https://www.linkedin.com/in/maria-smirnova-ux/" },
-    { "id": "andrea", "name": "Andrea Pizzo", "url": "https://www.linkedin.com/in/andrea-pizzo-/" },
-    { "id": "marta", "name": "Marta Ruju", "url": "https://www.linkedin.com/in/marta-ruju/" }
+    { "id": "guco", "name": "Guillaume Coquard", "url": "https://gcqd.fr" },
+    { "id": "gica", "name": "Giuseppe Casillo", "url": "https://github.com/joee-ca" },
+    { "id": "yjki", "name": "Yun Jae “Mikayla” Kim", "url": "https://www.mikaylakim.com/" },
+    { "id": "albo", "name": "Alessandro Bortoluzzi", "url": "https://bento.me/bortoluzzi" },
+    { "id": "soko", "name": "Solomiya Koval", "url": "https://www.linkedin.com/in/solomiya-koval-4b6617206/" },
+    { "id": "such", "name": "Suyeon Cho", "url": "https://www.linkedin.com/in/su-yeon-cho/" },
+    { "id": "eles", "name": "Eleonora Esposito", "url": "https://www.linkedin.com/in/eleonora-esposito-17bb10225/" },
+    { "id": "anab", "name": "Antonio Abbatiello", "url": "https://bento.me/t0ny" },
+    { "id": "dome", "name": "Domenico Mennillo", "url": "https://github.com/Dom-mennillo2" },
+    { "id": "fiju", "name": "Firdavs Juraev", "url": "https://github.com/FeeJey" },
+    { "id": "luga", "name": "Luca Gargiulo", "url": "https://github.com/Anz0taken" },
+    { "id": "stdr", "name": "Stefano Da Rosa", "url": "https://bento.me/stefanoderosa" },
+    { "id": "shma", "name": "Shohjakhon Mamadaliev", "url": "https://bento.me/shox" }
+  ],
+  "studioTeam": [
+    { "id": "guco", "role": { "en": "Development & design", "fr": "Développement & design" } },
+    { "id": "gica", "role": { "en": "Development", "fr": "Développement" } }
   ],
   "projects": [
     {
@@ -20,75 +24,113 @@
       "name": "Cami Calendar",
       "section": "apps",
       "subtitle": { "en": "Calendar widget", "fr": "Widget calendrier" },
-      "shelfLine": { "en": "Calendar widget for iPhone, iPad and Mac.", "fr": "Widget calendrier pour iPhone, iPad et Mac." },
-      "body": { "en": "Cami Calendar is a calendar widget for iPhone, iPad and Mac.", "fr": "Cami Calendar est un widget calendrier pour iPhone, iPad et Mac." },
-      "appStoreURL": "https://apps.apple.com/us/app/cami-calendar/id6502915447",
-      "testFlightURL": "https://testflight.apple.com/join/26rX4oA6",
+      "shelfLine": {
+        "en": "Calendar widget for iPhone, iPad and Mac.",
+        "fr": "Widget calendrier pour iPhone, iPad et Mac."
+      },
+      "body": {
+        "en": "Cami Calendar is a calendar widget for iPhone, iPad and Mac.",
+        "fr": "Cami Calendar est un widget calendrier pour iPhone, iPad et Mac."
+      },
+      "appStoreURL": "https://apps.apple.com/app/cami-calendar/id6472549901",
+      "testFlightURL": "https://testflight.apple.com/join/9CWelfzJ",
       "githubURL": "https://github.com/Aemi-Studio/Cami",
-      "contributors": [{ "id": "guillaume", "role": "devDesign" }]
+      "contributors": [
+        { "id": "guco", "role": { "en": "Developer & designer", "fr": "Développeur & designer" } }
+      ]
     },
     {
       "slug": "nad",
       "name": "Nad",
       "section": "apps",
-      "subtitle": { "en": "Not a Dashboard — remote server monitor", "fr": "Not a Dashboard — suivi de serveurs" },
-      "shelfLine": { "en": "Not a Dashboard. Monitor remote servers via SSH.", "fr": "Not a Dashboard. Suivi de serveurs distants en SSH." },
-      "body": { "en": "Monitor your remote servers from iPhone, iPad and Mac with zero configuration on the server side — just SSH.", "fr": "Surveillez vos serveurs distants depuis iPhone, iPad et Mac sans aucune configuration côté serveur — simplement en SSH." },
+      "subtitle": { "en": "Ad & tracker blocker for Safari", "fr": "Bloqueur de pubs & trackers pour Safari" },
+      "shelfLine": {
+        "en": "Blocks ads and trackers in Safari, on iPhone, iPad and Mac. In partnership with Aploide.",
+        "fr": "Bloque pubs et trackers dans Safari, sur iPhone, iPad et Mac. En partenariat avec Aploide."
+      },
+      "body": {
+        "en": "Nad blocks ads and trackers in Safari, on iPhone, iPad and Mac.",
+        "fr": "Nad bloque les pubs et les trackers dans Safari, sur iPhone, iPad et Mac."
+      },
       "partnerName": "Aploide",
-      "partnerURL": "https://aploide.com/",
-      "appStoreURL": "https://apps.apple.com/us/app/nad-not-a-dashboard/id6503179725",
-      "testFlightURL": "https://testflight.apple.com/join/B3h3R5H0",
+      "partnerURL": "https://aploi.de",
+      "appStoreURL": "https://apps.apple.com/app/nad/id6661016989",
+      "testFlightURL": "https://testflight.apple.com/join/WtcmUa6d",
       "githubURL": "https://github.com/Aemi-Studio/Nad",
-      "contributors": [{ "id": "guillaume", "role": "devDesign" }]
+      "contributors": [
+        { "id": "guco", "role": { "en": "Developer & designer", "fr": "Développeur & designer" } }
+      ]
     },
     {
       "slug": "stations",
       "name": "Stations",
       "section": "apps",
+      "subtitle": { "en": "People’s radio", "fr": "La radio des gens" },
+      "shelfLine": {
+        "en": "People’s radio: find music by listening to people nearby.",
+        "fr": "La radio des gens\u202f: découvrez de la musique en écoutant ce qui joue autour de vous."
+      },
+      "body": {
+        "en": "Stations lets you discover music by sharing and listening to people nearby, on iPhone, iPad and Mac.",
+        "fr": "Stations permet de découvrir de la musique en partageant et en écoutant ce qui joue autour de vous, sur iPhone, iPad et Mac."
+      },
       "isSoon": true,
-      "subtitle": { "en": "Public transport on Apple platforms", "fr": "Transports en commun sur Apple" },
-      "shelfLine": { "en": "Public transport, built for Apple platforms.", "fr": "Les transports en commun, pensés pour Apple." },
-      "body": { "en": "Stations is a public transport app designed for iPhone, iPad, Apple Watch and Mac. Currently in beta on TestFlight.", "fr": "Stations est une app de transports en commun conçue pour iPhone, iPad, Apple Watch et Mac. Actuellement en bêta sur TestFlight." },
-      "testFlightURL": "https://testflight.apple.com/join/x0543412",
-      "team": [{ "id": "guillaume", "role": "devDesign" }],
+      "testFlightURL": "https://testflight.apple.com/join/uzevY3vq",
+      "team": [
+        { "id": "guco", "role": { "en": "Lead developer & lead designer", "fr": "Lead développeur & lead designer" } }
+      ],
       "earlier": [
-        { "id": "mikayla", "role": "design" },
-        { "id": "giuseppe", "role": "dev" },
-        { "id": "alessandro", "role": "dev" },
-        { "id": "solomiya", "role": "design" },
-        { "id": "suyeon", "role": "design" }
+        { "id": "yjki", "role": { "en": "Project manager & developer", "fr": "Cheffe de projet & développeuse" } },
+        { "id": "gica", "role": { "en": "Developer", "fr": "Développeur" } },
+        { "id": "albo", "role": { "en": "Designer", "fr": "Designer" } },
+        { "id": "soko", "role": { "en": "Researcher & analyst", "fr": "Chercheuse & analyste" } },
+        { "id": "such", "role": { "en": "Researcher", "fr": "Chercheuse" } }
       ]
     },
     {
       "slug": "pasitea",
       "name": "Pasitea",
       "section": "lab",
-      "subtitle": { "en": "Guided relaxation with ambient audio", "fr": "Relaxation guidée avec audio ambiant" },
-      "shelfLine": { "en": "Guided relaxation with ambient audio.", "fr": "Relaxation guidée avec audio ambiant." },
-      "body": { "en": "An Apple Developer Academy prototype exploring spatial audio and gentle breathing sessions.", "fr": "Un prototype Apple Developer Academy autour de l’audio spatial et de courtes séances de respiration." },
+      "subtitle": { "en": "Calming techniques & journal", "fr": "Exercices d’apaisement & journal" },
+      "shelfLine": {
+        "en": "Calming techniques and a journal for panic attacks and stress.",
+        "fr": "Exercices d’apaisement et journal pour les crises d’angoisse et le stress."
+      },
+      "body": {
+        "en": "Pasitea helps people dealing with panic attacks or stress through calming exercises and journaling.",
+        "fr": "Pasitea aide les personnes sujettes aux crises d’angoisse ou au stress grâce à des exercices d’apaisement et un journal."
+      },
+      "testFlightURL": "https://testflight.apple.com/join/OFtGX8Oy",
       "githubURL": "https://github.com/Aemi-Studio/Pasitea",
       "contributors": [
-        { "id": "federico", "role": "dev" },
-        { "id": "giuseppe", "role": "dev" },
-        { "id": "guillaume", "role": "devDesign" },
-        { "id": "mario", "role": "design" },
-        { "id": "vito", "role": "dev" },
-        { "id": "raffaele", "role": "dev" }
+        { "id": "guco", "role": { "en": "Lead developer & lead designer", "fr": "Lead développeur & lead designer" } },
+        { "id": "eles", "role": { "en": "Designer & researcher", "fr": "Designer & chercheuse" } },
+        { "id": "anab", "role": { "en": "Developer", "fr": "Développeur" } },
+        { "id": "dome", "role": { "en": "Researcher", "fr": "Chercheur" } },
+        { "id": "fiju", "role": { "en": "Researcher", "fr": "Chercheur" } }
       ]
     },
     {
       "slug": "bilbary",
       "name": "Bilbary",
       "section": "lab",
-      "subtitle": { "en": "Collaborative note-taking for Mac", "fr": "Prise de notes collaborative sur Mac" },
-      "shelfLine": { "en": "Collaborative note-taking for Mac.", "fr": "Prise de notes collaborative sur Mac." },
-      "body": { "en": "An Apple Developer Academy macOS prototype for structured visual reading notes.", "fr": "Un prototype macOS de l’Apple Developer Academy pour des notes de lecture visuelles et structurées." },
+      "subtitle": { "en": "Daily reading habit", "fr": "Lecture quotidienne" },
+      "shelfLine": {
+        "en": "Swaps doomscrolling for reading, one paragraph a day.",
+        "fr": "Remplace le doomscrolling par la lecture, un paragraphe par jour."
+      },
+      "body": {
+        "en": "Bilbary replaces doomscrolling with a daily reading habit, one paragraph at a time.",
+        "fr": "Bilbary remplace le doomscrolling par une habitude de lecture quotidienne, un paragraphe par jour."
+      },
+      "testFlightURL": "https://testflight.apple.com/join/CRZpt2m3",
       "githubURL": "https://github.com/Aemi-Studio/Bilbary",
       "contributors": [
-        { "id": "guillaume", "role": "devDesign" },
-        { "id": "maria", "role": "design" },
-        { "id": "andrea", "role": "dev" },
-        { "id": "marta", "role": "design" }
+        { "id": "yjki", "role": { "en": "Project manager & developer", "fr": "Cheffe de projet & développeuse" } },
+        { "id": "guco", "role": { "en": "Lead developer & lead designer", "fr": "Lead développeur & lead designer" } },
+        { "id": "luga", "role": { "en": "Developer", "fr": "Développeur" } },
+        { "id": "stdr", "role": { "en": "Designer", "fr": "Designer" } },
+        { "id": "shma", "role": { "en": "Developer", "fr": "Développeur" } }
       ]
     }
   ]

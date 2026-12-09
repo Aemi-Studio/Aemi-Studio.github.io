@@ -23,62 +23,70 @@ struct HomePage: Page {
 
     var body: some View {
         let isFR = locale.languageCode == "fr"
-        let labNote: HTMLTextValue =
-            isFR
-            ? "Prototypes réalisés à l’Apple Developer Academy." : "Prototypes built at the Apple Developer Academy."
+        let privacyPath = isFR ? "/fr/privacy" : "/privacy"
+
         SiteShell {
             StudioHeader(alternatePath: isFR ? "/" : "/fr/")
         } content: {
             HTMLFlow.h1(classes: .class(StudioClasses.visuallyHidden)) { "Aemi Studio" }
             HTMLFlow.p(classes: .class(StudioClasses.lede)) { Text(.studioAbout) }
-            shelfSection(
-                id: "apps",
-                title: .localized(.navApps),
-                projects: StudioCatalog.apps,
-                note: .localized(.studioInProgress)
-            )
-            shelfSection(id: "lab", title: .localized(.navLab), projects: StudioCatalog.lab, note: labNote)
-            HTMLFlow.p(classes: .class(StudioClasses.footnotes)) { Text(.studioSoonNote) }
+
+            shelfSection(id: "apps", title: "Apps", projects: StudioCatalog.apps) {
+                HTMLFlow.p(classes: .class(StudioClasses.sectionNote)) { Text(.studioInProgress) }
+            }
+
+            shelfSection(id: "lab", title: "Lab", projects: StudioCatalog.lab) {
+                StudioFooter.academyNote(isFR: isFR, plural: true, classes: .class(StudioClasses.sectionNote))
+            }
+
+            SiteLedgerSection(id: "team", title: isFR ? "Équipe" : "Team") {
+                ContributorsGrid(credits: StudioCatalog.studioTeam)
+            }
+
+            SiteLedgerSection(id: "privacy", title: isFR ? "Confidentialité" : "Privacy") {
+                HTMLFlow.p {
+                    Text(.studioPrivacyStatement)
+                    " "
+                    HTMLPhrasing.a(href: privacyPath) { Text(.navPrivacyPolicy) }
+                }
+            }
+
+            StudioFooter.soonFootnote
             StudioFooter()
         }
     }
 
     private func shelfSection(
         id: String,
-        title: HTMLTextValue,
+        title: String,
         projects: [StudioProject],
-        note: HTMLTextValue
+        note: () -> HTMLFlow
     ) -> SiteLedgerSection {
-        SiteLedgerSection(id: id, title: title) {
+        SiteLedgerSection(id: id, title: .verbatim(title)) {
             HTMLFlow.ul(.role(.list)) {
                 HTMLListItems.forEach(projects) { project in appRow(project) }
             }
-            HTMLFlow.p(classes: .class(StudioClasses.sectionNote)) { HTMLPhrasing([.text(note)]) }
+            note()
         }
     }
 
     private func appRow(_ project: StudioProject) -> HTMLListItems {
-        let isFR = locale.languageCode == "fr"
-        return HTMLListItems.li(classes: .class(StudioClasses.appRow)) {
-            HTMLFlow.img(src: project.icon, alt: "", width: 52, height: 52, .loading(.lazy))
-            HTMLFlow.div {
-                HTMLFlow.a(href: project.path(for: locale), classes: .class(StudioClasses.appTitle)) { project.name }
-                HTMLFlow.span(classes: .class(StudioClasses.appDesc)) { project.shelfLine.text(for: locale) }
+        HTMLListItems.li(classes: .class(StudioClasses.appRow)) {
+            HTMLFlow.img(src: project.icon, alt: "", width: 52, height: 52)
+            HTMLFlow.span {
+                HTMLPhrasing.a(href: project.path(for: locale), classes: .class(StudioClasses.appTitle)) {
+                    project.name
+                }
+                HTMLPhrasing.span(classes: .class(StudioClasses.appDesc)) { project.shelfLine.text(for: locale) }
             }
-            shelfStatus(for: project, isFR: isFR)
-        }
-    }
-
-    private func shelfStatus(for project: StudioProject, isFR: Bool) -> HTMLFlow {
-        if let appStore = project.appStoreURL {
-            return HTMLFlow.a(href: appStore, classes: .class(StudioClasses.appStatus)) {
-                "App Store"
-                HTMLInteractiveSafe.symbol("arrow.up.right")
+            if project.isSoon, let tf = project.testFlightURL {
+                HTMLFlow.a(href: tf, classes: .class(StudioClasses.appStatus)) {
+                    Text(.studioSoon)
+                    HTMLInteractiveSafe.sup { "*" }
+                }
+            } else if let store = project.appStoreURL {
+                HTMLFlow.a(href: store, classes: .class(StudioClasses.appStatus)) { "App Store" }
             }
         }
-        if project.isSoon, let tf = project.testFlightURL {
-            return HTMLFlow.a(href: tf, classes: .class(StudioClasses.appStatus)) { Text(.studioSoon) }
-        }
-        return HTMLFlow.span(classes: .class(StudioClasses.appStatus)) { isFR ? "Archivé" : "Archived" }
     }
 }
