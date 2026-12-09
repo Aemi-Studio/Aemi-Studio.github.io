@@ -1,8 +1,8 @@
 internal import Esperluette
 
 enum StudioTouchStyles {
-    private static let touchQuery = CSSMediaQuery.screen && .pointerCoarse || (.screen && .maxWidth(.rem(40)))
-    private static let narrowHeadQuery = CSSMediaQuery.screen && .maxWidth(.rem(32))
+    private static var touchQuery: CSSMediaQuery { .screen && .pointerCoarse || (.screen && .maxWidth(.rem(40))) }
+    private static var narrowHeadQuery: CSSMediaQuery { .screen && .maxWidth(.rem(32)) }
 
     private static var touchInlineLink: CSSRuleItem {
         CSSRuleItem.display(.inlineFlex)
