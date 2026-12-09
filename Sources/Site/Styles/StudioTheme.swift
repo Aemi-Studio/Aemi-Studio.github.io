@@ -68,6 +68,12 @@ enum StudioTheme {
 
                 .layer(.base) {
                     .rule(.element("p") >> .element("a"), .element("dd") >> .element("a")) { inlineAccentLink }
+                        // Buttons don't inherit type or color the way links do; lower layer than `.button-primary`.
+                        .rule(.element("button")) {
+                            .fontFamily(.var(ThemeVars.fontSans))
+                                .lineHeight(.unitless(1.5))
+                                .color(.inherit)
+                        }
                 }
 
                 .layer(.overrides) {
@@ -167,6 +173,14 @@ enum StudioTheme {
                     }
                     .rule(.class(StudioClasses.appPartner)) { .margin(.blockStart, .var(ThemeVars.space2)) }
                     .rule(.class(StudioClasses.sectionNote)) { .margin(.blockStart, .var(ThemeVars.space3)) }
+                    .rule(.compound([.class(ThemeClasses.button), .pseudoClass("disabled")])) {
+                        .opacity(0.45).cursor(.notAllowed)
+                    }
+                    .rule(
+                        .compound([.class(ThemeClasses.button), .pseudoClass("disabled"), .pseudoClass("hover")])
+                    ) {
+                        .opacity(0.45).borderColor(.var(ThemeVars.rule))
+                    }
                     .rule(.class(StudioClasses.buttons)) {
                         flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space2)
                         CSSRuleItem.alignItems(.center).marginBlock(.var(ThemeVars.space4), .var(ThemeVars.space6))

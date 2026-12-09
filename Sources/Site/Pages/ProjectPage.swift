@@ -41,14 +41,14 @@ struct ProjectPage: Page {
                         Text(.actionAppStore)
                     }
                 }
-                if let tf = project.testFlightURL {
+                if project.testFlightURL != nil {
+                    // Beta enrollment is paused: still shown, but a native disabled button, not a link.
                     let cls: ClassList =
                         project.appStoreURL == nil
                         ? [ThemeClasses.button, ThemeClasses.buttonPrimary]
                         : [ThemeClasses.button]
-                    HTMLFlow.a(href: tf, classes: cls) {
+                    HTMLFlow.button(classes: cls, .type("button"), .custom("disabled")) {
                         Text(.actionBeta)
-                        HTMLInteractiveSafe.symbol("arrow.up.right")
                     }
                 }
                 if let gh = project.githubURL {
