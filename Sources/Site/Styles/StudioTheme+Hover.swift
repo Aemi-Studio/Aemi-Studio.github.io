@@ -2,7 +2,7 @@ internal import Esperluette
 
 extension StudioTheme {
     /// Unified 3-tier hover taxonomy and inter-row divider dissolution for `aemi.studio` (v3 statement DSL).
-    static var hoverTaxonomySheet: AemiCSS.StyleSheet {
+    static var hoverTaxonomySheet: StyleSheet {
         ThemeStyleSheet.squirclePillRules(
             for: [
                 .compound([.element("a"), .class(StudioClasses.appStatus)]),

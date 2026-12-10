@@ -23,9 +23,9 @@ enum StudioCatalogStyles {
     private static var fineHoverQuery: CSSMediaQuery { .raw("(hover:hover) and (pointer:fine)") }
     private static var narrowQuery: CSSMediaQuery { .screen && .maxWidth(40.rem) }
 
-    static var sheet: AemiCSS.StyleSheet { servicesSheet + listSheet }
+    static var sheet: StyleSheet { servicesSheet + listSheet }
 
-    private static var servicesSheet: AemiCSS.StyleSheet {
+    private static var servicesSheet: StyleSheet {
         StyleSheet {
             Layer(.overrides) {
                 Rule(StudioCatalogClasses.ossServices.css) {
@@ -97,7 +97,7 @@ enum StudioCatalogStyles {
         }
     }
 
-    private static var listSheet: AemiCSS.StyleSheet {
+    private static var listSheet: StyleSheet {
         StyleSheet {
             Layer(.overrides) {
                 Rule(StudioCatalogClasses.ossList.css) {

@@ -1,21 +1,20 @@
 internal import Esperluette
 internal import Foundation
 
+extension EnvironmentValues {
+    @Entry var studioRepos: [String: StudioGitHubRepo] = [:]
+}
+
 @main
 struct AemiStudioSite: Site {
     var configuration: SiteConfiguration {
         SiteConfiguration(
-            identity: SiteIdentity(
-                title: "Aemi Studio",
-                summary: "Apps for iPhone, iPad and Mac.",
-                host: "aemi.studio",
-                baseURL: "https://aemi.studio"
-            ),
+            title: "Aemi Studio",
+            summary: "Apps for iPhone, iPad and Mac.",
+            host: "aemi.studio",
+            locales: [.english, .french],
             styleSheet: StudioTheme.styleSheet
         ) {
-            $0.defaultLocale = .english
-            $0.supportedLocales = [.english, .french]
-            $0.hosting = .cloudflarePages
             $0.additionalKnownPaths = [
                 "/api/projects.json",
                 "/\(ProjectCatalogExports.indexNowKey).txt"
@@ -28,32 +27,37 @@ struct AemiStudioSite: Site {
         }
     }
 
-    func routes(in context: SiteBuildContext) throws -> [SitePageEntry] {
-        let repos = StudioGitHub.loadSnapshot(root: context.rootDirectory)
-        context.localizedEntries(basePath: "/", section: "pages") { HomePage(locale: $0, repos: repos) }
-        context.localizedEntries(basePath: "/open-source", section: "pages") {
-            OpenSourcePage(locale: $0, repos: repos)
-        }
-        context.localizedEntries(basePath: "/privacy", section: "pages") { PrivacyPage(locale: $0) }
-        for project in StudioCatalog.projects {
-            let section = project.section == .apps ? "apps" : "lab"
-            context.localizedEntries(basePath: project.routeBase, section: section) {
-                ProjectPage(project: project, locale: $0)
-            }
-        }
-        SitePageEntry(NotFoundPage(), route: context.route("/404.html"), section: "error")
+    func configureEnvironment(_ environment: inout EnvironmentValues, in context: SiteBuildContext) throws {
+        environment.studioRepos = try Self.loadRepos(in: context)
     }
 
+    @SiteRouteBuilder
+    func routes(in context: SiteBuildContext) throws -> [SitePageEntry] {
+        HomePage()
+        OpenSourcePage()
+        PrivacyPage()
+        for project in StudioCatalog.projects {
+            let section = project.section == .apps ? "apps" : "lab"
+            context.localizedEntries(basePath: project.routeBase, section: section) { _ in
+                ProjectPage(project: project)
+            }
+        }
+        NotFoundPage()
+    }
+
+    @SiteArtifactBuilder
     func artifacts(in context: SiteBuildContext) throws -> [SiteArtifact] {
-        let repos = StudioGitHub.loadSnapshot(root: context.rootDirectory)
-        SiteArtifact.mergeDirectory(source: "assets", destination: "assets")
-        SiteArtifact.copyItem(source: "favicon.ico", destination: "favicon.ico")
-        SiteArtifact.copyItem(source: "favicon.svg", destination: "favicon.svg")
-        SiteArtifact.copyItem(source: "apple-touch-icon.png", destination: "apple-touch-icon.png")
         SiteArtifact.mergeDirectory(source: ".well-known", destination: ".well-known")
         SiteArtifact.custom { ctx in
+            let repos = try Self.loadRepos(in: ctx)
             try ProjectCatalogExports.writeArtifacts(repos: repos, outputDirectory: ctx.outputDirectory)
         }
         SiteArtifact.openGraph(StudioOpenGraph.cards(in: context))
+    }
+
+    private static func loadRepos(in context: SiteBuildContext) throws -> [String: StudioGitHubRepo] {
+        try context.cache.load([String: StudioGitHubRepo].self, key: "studio-repos") {
+            StudioGitHub.loadSnapshot(root: context.rootDirectory)
+        }
     }
 }

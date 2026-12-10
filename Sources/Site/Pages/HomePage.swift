@@ -1,9 +1,10 @@
 internal import Esperluette
 
-struct HomePage: Page {
-    static let routePath = "/"
-    let locale: LocaleIdentifier
-    let repos: [String: StudioGitHubRepo]
+@Page("/")
+struct HomePage {
+    @Environment(\.localeIdentifier) private var locale
+    @Environment(\.route) private var route
+    @Environment(\.studioRepos) private var repos
 
     var metadata: PageMetadata {
         let org = SchemaOrganization(
@@ -26,17 +27,14 @@ struct HomePage: Page {
     }
 
     var body: some View {
-        let isFR = locale.languageCode == "fr"
-        let privacyPath = isFR ? "/fr/privacy" : "/privacy"
-
         SiteShell {
             StudioHeader()
         } content: {
-            HTMLFlow.h1(classes: .class(StudioClasses.visuallyHidden)) { "Aemi Studio" }
-            HTMLFlow.p(classes: .class(StudioClasses.lede)) { Text(.studioAbout) }
+            h1("Aemi Studio").class(StudioClasses.visuallyHidden)
+            p { Text(.studioAbout) }.class(StudioClasses.lede)
 
             shelfSection(id: "apps", title: .localized(.navApps), projects: StudioCatalog.apps) {
-                HTMLFlow.p(classes: .class(StudioClasses.sectionNote)) { Text(.studioInProgress) }
+                p { Text(.studioInProgress) }.class(StudioClasses.sectionNote)
             }
 
             shelfSection(id: "lab", title: .localized(.navLab), projects: StudioCatalog.lab) {
@@ -48,15 +46,15 @@ struct HomePage: Page {
             }
 
             SiteLedgerSection(id: "privacy", title: .localized(.navPrivacy)) {
-                HTMLFlow.p {
+                p {
                     Text(.studioPrivacyStatement)
                     " "
-                    HTMLPhrasing.a(href: privacyPath) { Text(.navPrivacyPolicy) }
+                    a(href: route.href("/privacy")) { Text(.navPrivacyPolicy) }
                 }
             }
 
             StudioFooter.soonFootnote
-            StudioFooter(alternatePath: isFR ? "/" : "/fr/")
+            StudioFooter()
         }
     }
 
@@ -67,34 +65,33 @@ struct HomePage: Page {
         note: () -> HTMLFlow
     ) -> SiteLedgerSection {
         SiteLedgerSection(id: id, title: title) {
-            HTMLFlow.ul(classes: .class(ThemeClasses.plainList)) {
-                HTMLListItems.forEach(projects) { project in appRow(project) }
+            ul {
+                for project in projects { appRow(project) }
             }
+            .class(ThemeClasses.plainList)
             note()
         }
     }
 
     private func appRow(_ project: StudioProject) -> HTMLListItems {
-        HTMLListItems.li(classes: .class(StudioClasses.appRow)) {
-            HTMLFlow.img(src: project.icon, alt: "", width: 52, height: 52)
-            HTMLFlow.span {
-                HTMLPhrasing.a(href: project.path(for: locale), classes: .class(StudioClasses.appTitle)) {
-                    project.name
-                }
-                HTMLPhrasing.span(classes: .class(StudioClasses.appDesc)) { project.shelfLine.text(for: locale) }
+        li {
+            img(src: project.icon, alt: "", width: 52, height: 52)
+            span {
+                a(project.name, href: project.path(for: locale)).class(StudioClasses.appTitle)
+                span(project.shelfLine.text(for: locale)).class(StudioClasses.appDesc)
             }
             if project.isSoon {
-                HTMLFlow.span(classes: .class(StudioClasses.appStatus)) {
+                span {
                     Text(.studioSoon)
-                    HTMLInteractiveSafe.sup { "*" }
+                    sup { "*" }
                 }
+                .class(StudioClasses.appStatus)
             } else if let store = project.appStoreURL {
-                HTMLFlow.a(
-                    href: store,
-                    classes: .class(StudioClasses.appStatus),
-                    .aria(.label, .verbatim("App Store — \(project.name)"))
-                ) { "App Store" }
+                a("App Store", href: store)
+                    .class(StudioClasses.appStatus)
+                    .ariaLabel("App Store — \(project.name)")
             }
         }
+        .class(StudioClasses.appRow)
     }
 }

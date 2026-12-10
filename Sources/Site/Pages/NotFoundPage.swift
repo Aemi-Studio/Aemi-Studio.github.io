@@ -1,8 +1,7 @@
 internal import Esperluette
 
-struct NotFoundPage: Page {
-    static let routePath = "/404.html"
-
+@Page("/404.html", localized: false, section: "error")
+struct NotFoundPage {
     var metadata: PageMetadata {
         PageMetadata(title: "404 · Aemi Studio", description: "Page not found.")
     }
@@ -11,15 +10,16 @@ struct NotFoundPage: Page {
         SiteShell {
             StudioHeader()
         } content: {
-            HTMLFlow.h1 { "404" }
-            HTMLFlow.p(classes: .class(StudioClasses.lede)) { "This page could not be found." }
-            HTMLFlow.p(classes: .class(StudioClasses.sectionNote)) {
-                HTMLPhrasing.a(href: "/") {
+            h1("404")
+            p("This page could not be found.").class(StudioClasses.lede)
+            p {
+                a(href: "/") {
                     "Back to Aemi Studio"
-                    HTMLInteractiveSafe.symbol("arrow.right")
+                    symbol("arrow.right")
                 }
             }
-            StudioFooter(alternatePath: "/fr/")
+            .class(StudioClasses.sectionNote)
+            StudioFooter()
         }
     }
 }

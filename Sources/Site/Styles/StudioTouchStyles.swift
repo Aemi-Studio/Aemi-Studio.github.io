@@ -12,8 +12,8 @@ enum StudioTouchStyles {
             .margin(.block, .px(-10))
     }
 
-    static var sheet: AemiCSS.StyleSheet {
-        AemiCSS.StyleSheet {
+    static var sheet: StyleSheet {
+        StyleSheet {
             .layer(.touch) {
                 // Responsive stacking for narrow viewports and touch screens (preserving fine-pointer hover pills).
                 .media(touchQuery) {

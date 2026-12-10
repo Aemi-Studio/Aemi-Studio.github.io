@@ -1,29 +1,24 @@
 internal import Esperluette
 
-struct ContributorsGrid: ScopedView {
+struct ContributorsGrid: View {
+    @Environment(\.localeIdentifier) private var locale
     let credits: [Credit]
 
-    func body(in scope: RenderScope) -> some View {
-        let locale = scope.effectiveLocaleIdentifier
-        return HTMLFlow.ul(classes: ClassList([.cssClass(StudioClasses.people), .cssClass(ThemeClasses.plainList)])) {
-            HTMLListItems.forEach(credits) { credit in
-                HTMLListItems.li {
-                    HTMLFlow.a(href: credit.person.url, classes: .class(StudioClasses.person)) {
-                        HTMLInteractiveSafe.img(
-                            src: credit.person.avatar,
-                            alt: "",
-                            width: 40,
-                            height: 40
-                        )
-                        HTMLInteractiveSafe.span {
-                            HTMLInteractiveSafe.strong { credit.person.name }
-                            HTMLInteractiveSafe.span(classes: .class(StudioClasses.personRole)) {
-                                credit.role.text(for: locale)
-                            }
+    var body: some View {
+        ul {
+            for credit in credits {
+                li {
+                    a(href: credit.person.url) {
+                        img(src: credit.person.avatar, alt: "", width: 40, height: 40)
+                        span {
+                            strong(credit.person.name)
+                            span(credit.role.text(for: locale)).class(StudioClasses.personRole)
                         }
                     }
+                    .class(StudioClasses.person)
                 }
             }
         }
+        .class(StudioClasses.people, ThemeClasses.plainList)
     }
 }

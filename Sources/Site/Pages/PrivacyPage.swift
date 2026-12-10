@@ -1,8 +1,8 @@
 internal import Esperluette
 
-struct PrivacyPage: Page {
-    static let routePath = "/privacy"
-    let locale: LocaleIdentifier
+@Page("/privacy")
+struct PrivacyPage {
+    @Environment(\.localeIdentifier) private var locale
 
     var metadata: PageMetadata {
         PageMetadata(
@@ -13,22 +13,20 @@ struct PrivacyPage: Page {
     }
 
     var body: some View {
-        let isFR = locale.languageCode == "fr"
         SiteShell {
             StudioHeader()
         } content: {
-            HTMLFlow.h1(classes: .class(StudioClasses.privacyBig)) { Text(.studioPrivacyStatement) }
-            HTMLFlow.dl(classes: .class(StudioClasses.privacyDl)) {
-                HTMLDescriptionItems.dt { Text(.privacyAppliesLabel) }
-                HTMLDescriptionItems.dd { Text(.privacyAppliesValue) }
-                HTMLDescriptionItems.dt { Text(.privacySiteLabel) }
-                HTMLDescriptionItems.dd { Text(.privacySiteValue) }
-                HTMLDescriptionItems.dt { Text(.privacyQuestionsLabel) }
-                HTMLDescriptionItems.dd {
-                    HTMLFlow.a(href: "mailto:public@aemi.studio") { "public@aemi.studio" }
-                }
+            h1 { Text(.studioPrivacyStatement) }.class(StudioClasses.privacyBig)
+            dl {
+                dt { Text(.privacyAppliesLabel) }
+                dd { Text(.privacyAppliesValue) }
+                dt { Text(.privacySiteLabel) }
+                dd { Text(.privacySiteValue) }
+                dt { Text(.privacyQuestionsLabel) }
+                dd { a("public@aemi.studio", href: "mailto:public@aemi.studio") }
             }
-            StudioFooter(alternatePath: isFR ? "/privacy" : "/fr/privacy")
+            .class(StudioClasses.privacyDl)
+            StudioFooter()
         }
     }
 }

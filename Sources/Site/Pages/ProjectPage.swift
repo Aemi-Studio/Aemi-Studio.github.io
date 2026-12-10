@@ -2,11 +2,10 @@ internal import Esperluette
 
 struct ProjectPage: Page {
     static let routePath = "/project"
+    @Environment(\.localeIdentifier) private var locale
     let project: StudioProject
-    let locale: LocaleIdentifier
 
     var metadata: PageMetadata {
-        let lang = locale.languageCode == "fr" ? "fr" : "en"
         let app = SchemaSoftwareApplication(
             name: project.name,
             description: project.subtitle.text(for: locale),
@@ -16,74 +15,69 @@ struct ProjectPage: Page {
         return PageMetadata(
             title: "\(project.name) · Aemi Studio",
             description: project.subtitle.text(for: locale),
-            openGraphImage: "https://aemi.studio/assets/og/\(project.slug)-\(lang).png",
+            openGraphImage: "https://aemi.studio/assets/og/\(project.slug)-\(locale.languageCode).png",
             jsonLD: [JSONLDEncoder.encode(app)]
         )
     }
 
     var body: some View {
-        let isFR = locale.languageCode == "fr"
-        let altPath = project.path(for: isFR ? .english : .french)
-
         SiteShell {
             StudioHeader()
         } content: {
-            HTMLFlow.div(classes: .class(StudioClasses.appHead)) {
-                HTMLFlow.img(src: project.icon, alt: "", width: 96, height: 96, .fetchPriority(.high))
+            div {
+                img(src: project.icon, alt: "", width: 96, height: 96, .fetchPriority(.high))
                 appHeaderText()
             }
+            .class(StudioClasses.appHead)
 
-            HTMLFlow.p { project.body.text(for: locale) }
+            p(project.body.text(for: locale))
 
-            HTMLFlow.div(classes: .class(StudioClasses.buttons)) {
+            div {
                 if let appStore = project.appStoreURL {
-                    HTMLFlow.a(href: appStore, classes: [ThemeClasses.button, ThemeClasses.buttonPrimary]) {
-                        Text(.actionAppStore)
-                    }
+                    a(href: appStore) { Text(.actionAppStore) }
+                        .class(ThemeClasses.button, ThemeClasses.buttonPrimary)
                 }
                 if project.testFlightURL != nil {
-                    // Beta enrollment is paused: still shown, but a native disabled button, not a link.
-                    let cls: ClassList =
-                        project.appStoreURL == nil
-                        ? [ThemeClasses.button, ThemeClasses.buttonPrimary]
-                        : [ThemeClasses.button]
-                    HTMLFlow.button(classes: cls, .type("button"), .custom("disabled")) {
-                        Text(.actionBeta)
-                    }
+                    button(.type("button"), .custom("disabled")) { Text(.actionBeta) }
+                        .class(ThemeClasses.button)
+                        .class(when: project.appStoreURL == nil, ThemeClasses.buttonPrimary)
                 }
                 if let gh = project.githubURL {
-                    HTMLFlow.a(href: gh, classes: [ThemeClasses.button]) {
+                    a(href: gh) {
                         Text(.actionSource)
-                        HTMLInteractiveSafe.symbol("arrow.up.right")
+                        symbol("arrow.up.right")
                     }
+                    .class(ThemeClasses.button)
                 }
             }
+            .class(StudioClasses.buttons)
 
             if !project.media.isEmpty {
-                HTMLFlow.div(classes: .class(StudioClasses.shots)) {
+                div {
                     SiteScrollRail(label: .localized(.a11yScreenshots)) {
-                        HTMLListItems.forEach(project.media) { item in
-                            HTMLListItems.li {
+                        for item in project.media {
+                            li {
                                 switch item {
                                     case .image(let src, let w, let h):
-                                        HTMLFlow.img(src: src, alt: "", width: w, height: h, .loading(.lazy))
+                                        img(src: src, alt: "", width: w, height: h).lazy()
                                     case .video(let webm, let mp4):
-                                        HTMLFlow.video(
+                                        video(
                                             .controls,
                                             .muted,
                                             .loop,
                                             .playsInline,
-                                            .preload(.metadata),
-                                            .aria(.label, .verbatim("\(project.name) preview"))
+                                            .preload(.metadata)
                                         ) {
-                                            HTMLMediaChildren.source(src: webm, type: "video/webm")
-                                            HTMLMediaChildren.source(src: mp4, type: "video/mp4")
+                                            source(src: webm, type: "video/webm")
+                                            source(src: mp4, type: "video/mp4")
                                         }
+                                        .ariaLabel("\(project.name) preview")
                                 }
                             }
                         }
                     }
                 }
+                .class(StudioClasses.shots)
             }
 
             if !project.team.isEmpty {
@@ -102,28 +96,31 @@ struct ProjectPage: Page {
                 }
             }
             if project.isSoon { StudioFooter.soonFootnote }
-            StudioFooter(alternatePath: altPath)
+            StudioFooter()
         }
     }
 
     private func appHeaderText() -> HTMLFlow {
-        HTMLFlow.div {
-            HTMLFlow.h1 { project.name }
-            HTMLFlow.div(classes: .class(StudioClasses.appSubRow)) {
-                HTMLFlow.p { project.subtitle.text(for: locale) }
+        div {
+            h1(project.name)
+            div {
+                p(project.subtitle.text(for: locale))
                 if project.isSoon {
-                    HTMLFlow.span(classes: .class(StudioClasses.appBadge)) {
+                    span {
                         Text(.studioSoon)
-                        HTMLPhrasing.sup { "*" }
+                        sup { "*" }
                     }
+                    .class(StudioClasses.appBadge)
                 }
             }
+            .class(StudioClasses.appSubRow)
             if let partner = project.partnerName, let url = project.partnerURL {
-                HTMLFlow.p(classes: .class(StudioClasses.appPartner)) {
+                p {
                     Text(.studioPartnerPrefix)
-                    HTMLPhrasing.a(href: url) { partner }
+                    a(partner, href: url)
                     "."
                 }
+                .class(StudioClasses.appPartner)
             } else if project.isAcademyLab {
                 StudioFooter.academyNote(plural: false, classes: .class(StudioClasses.appPartner))
             }

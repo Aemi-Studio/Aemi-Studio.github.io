@@ -46,12 +46,12 @@ enum StudioTheme {
             .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
     }
 
-    static var styleSheet: AemiCSS.StyleSheet {
+    static var styleSheet: StyleSheet {
         ThemeStyleSheet.base + overrides + StudioCatalogStyles.sheet + hoverTaxonomySheet + StudioTouchStyles.sheet
     }
 
-    private static var overrides: AemiCSS.StyleSheet {
-        AemiCSS.StyleSheet {
+    private static var overrides: StyleSheet {
+        StyleSheet {
             .fontFace(family: "Inter Display Web", url: "/assets/fonts/InterDisplay-Bold.woff2", weight: .bold)
                 .fontFace(
                     family: "Inter Display Web",

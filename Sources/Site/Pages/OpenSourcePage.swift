@@ -1,13 +1,12 @@
 internal import Esperluette
 internal import Foundation
 
-struct OpenSourcePage: Page {
-    static let routePath = "/open-source"
-    let locale: LocaleIdentifier
-    let repos: [String: StudioGitHubRepo]
+@Page("/open-source")
+struct OpenSourcePage {
+    @Environment(\.localeIdentifier) private var locale
+    @Environment(\.studioRepos) private var repos
 
     var metadata: PageMetadata {
-        let lang = locale.languageCode
         var ld: [String] = []
         if let catalogLD = ProjectCatalogExports.catalogJSONLD(repos: repos) {
             ld.append(catalogLD)
@@ -15,13 +14,13 @@ struct OpenSourcePage: Page {
         return PageMetadata(
             title: "\(L10n.string(.navOss, locale: locale)) · Aemi Studio",
             description: L10n.string(.metaOssDescription, locale: locale),
-            openGraphImage: "https://aemi.studio/assets/og/open-source-\(lang).png",
+            openGraphImage: "https://aemi.studio/assets/og/open-source-\(locale.languageCode).png",
             jsonLD: ld
         )
     }
 
+    @ViewBuilder
     var body: some View {
-        let isFR = locale.languageCode == "fr"
         let ranked = StudioGitHub.rankedRepos(from: repos)
 
         SiteShell {
@@ -48,10 +47,9 @@ struct OpenSourcePage: Page {
             }
             .class(StudioCatalogClasses.ossServices.css)
 
-            section(.aria(.labelledby, "oss-repos")) {
+            section {
                 h2(id: "oss-repos") { Text(.navOss) }.class(StudioClasses.visuallyHidden)
-                ul(classes: ClassList([.cssClass(StudioCatalogClasses.ossList.css), .cssClass(ThemeClasses.plainList)]))
-                {
+                ul {
                     for entry in ranked {
                         let repo = entry.repo
                         let catalogMatch = StudioCatalog.projects.first {
@@ -67,9 +65,9 @@ struct OpenSourcePage: Page {
                                 L10n.string(.ossFallbackDesc, locale: locale)
                             }
                         li {
-                            a(href: repo.githubURL, classes: .class(StudioCatalogClasses.ossRow.css)) {
-                                span { repo.name }.class(StudioCatalogClasses.ossName.css)
-                                span { summary }.class(StudioCatalogClasses.ossDesc.css)
+                            a(href: repo.githubURL) {
+                                span(repo.name).class(StudioCatalogClasses.ossName.css)
+                                span(summary).class(StudioCatalogClasses.ossDesc.css)
                                 span {
                                     if let stars = repo.stars, stars > 0 {
                                         symbol("star.fill")
@@ -80,17 +78,21 @@ struct OpenSourcePage: Page {
                                 .class(StudioCatalogClasses.ossStars.css)
                                 if let lang = repo.primaryLanguage {
                                     span {
-                                        span {}.class(StudioCatalogClasses.ossDot.css).ariaHidden()
+                                        span("").class(StudioCatalogClasses.ossDot.css).ariaHidden()
                                         lang
                                     }
                                     .class(StudioCatalogClasses.ossLang.css)
                                 }
                             }
+                            .class(StudioCatalogClasses.ossRow.css)
                         }
                     }
                 }
+                .class(StudioCatalogClasses.ossList.css, ThemeClasses.plainList)
             }
-            StudioFooter(alternatePath: isFR ? "/open-source" : "/fr/open-source")
+            .ariaLabelledBy("oss-repos")
+
+            StudioFooter()
         }
     }
 
@@ -101,10 +103,10 @@ struct OpenSourcePage: Page {
         href: String,
         desc: LocalizedResource
     ) -> HTMLPhrasing {
-        a(href: href, classes: .class(StudioCatalogClasses.ossService.css)) {
+        a(href: href) {
             span {
                 span { Text(eyebrow) }
-                span { badge }.class(StudioCatalogClasses.ossBadge.css)
+                span(badge).class(StudioCatalogClasses.ossBadge.css)
             }
             .class(StudioCatalogClasses.ossServiceTop.css)
             span {
@@ -114,5 +116,6 @@ struct OpenSourcePage: Page {
             .class(StudioCatalogClasses.ossServiceTitle.css)
             span { Text(desc) }.class(StudioCatalogClasses.ossServiceDesc.css)
         }
+        .class(StudioCatalogClasses.ossService.css)
     }
 }
