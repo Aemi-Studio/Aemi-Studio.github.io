@@ -13,8 +13,7 @@ struct ContributorsGrid: ScopedView {
                             src: credit.person.avatar,
                             alt: "",
                             width: 40,
-                            height: 40,
-                            .loading(.lazy)
+                            height: 40
                         )
                         HTMLInteractiveSafe.span {
                             HTMLInteractiveSafe.strong { credit.person.name }

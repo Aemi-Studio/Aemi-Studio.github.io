@@ -151,13 +151,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apps for iPhone, iPad and Mac."
+            "value": "Independent Apple-platform studio crafting thoughtful apps for iPhone, iPad, and Mac — Cami, Nad, Stations, and open-source Swift tools."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Apps pour iPhone, iPad et Mac."
+            "value": "Studio indépendant dédié aux plateformes Apple créant des apps soignées pour iPhone, iPad et Mac — Cami, Nad, Stations et outils Swift."
           }
         }
       }
