@@ -6,29 +6,34 @@ enum StudioOpenGraph {
         let ogDir = "\(context.outputDirectory)/assets/og"
         let homeIcons = StudioCatalog.apps.map { "\(context.rootDirectory)\($0.icon)" }
 
+        let pageCards: [(slug: String, title: LocalizedResource, subtitle: LocalizedResource)] = [
+            ("privacy", .navPrivacy, .ogPrivacySubtitle),
+            ("open-source", .navOss, .ogOssSubtitle)
+        ]
         var specs: [OpenGraphCardSpec] = [LocaleIdentifier.english, .french]
             .flatMap { locale -> [OpenGraphCardSpec] in
                 let lang = locale.languageCode
-                return [
-                    OpenGraphCardSpec(
-                        outputPath: "\(ogDir)/home-\(lang).png",
-                        brand: brand,
-                        title: "aemistudio",
-                        subtitle: L10n.string(.metaHomeDescription, locale: locale),
-                        footer: "Cami Calendar · Nad · Stations",
-                        style: OpenGraphCardStyle(
-                            showcaseIcons: homeIcons,
-                            brandHeroMode: true
-                        )
-                    ),
-                    OpenGraphCardSpec(
-                        outputPath: "\(ogDir)/privacy-\(lang).png",
-                        brand: brand,
-                        title: L10n.string(.navPrivacy, locale: locale),
-                        subtitle: L10n.string(.ogPrivacySubtitle, locale: locale),
-                        footer: "aemi.studio\(lang == "fr" ? "/fr" : "")/privacy"
+                let home = OpenGraphCardSpec(
+                    outputPath: "\(ogDir)/home-\(lang).png",
+                    brand: brand,
+                    title: "aemistudio",
+                    subtitle: L10n.string(.metaHomeDescription, locale: locale),
+                    footer: "Cami Calendar · Nad · Stations",
+                    style: OpenGraphCardStyle(
+                        showcaseIcons: homeIcons,
+                        brandHeroMode: true
                     )
-                ]
+                )
+                return [home]
+                    + pageCards.map { card in
+                        OpenGraphCardSpec(
+                            outputPath: "\(ogDir)/\(card.slug)-\(lang).png",
+                            brand: brand,
+                            title: L10n.string(card.title, locale: locale),
+                            subtitle: L10n.string(card.subtitle, locale: locale),
+                            footer: "aemi.studio\(lang == "fr" ? "/fr" : "")/\(card.slug)"
+                        )
+                    }
             }
 
         for project in StudioCatalog.projects {

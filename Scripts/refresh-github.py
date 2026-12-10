@@ -44,13 +44,20 @@ while True:
         break
     page += 1
 
-excluded = {"Aemi-Studio.github.io", ".github"}
+excluded = {
+    "aemi-studio.github.io",
+    ".github",
+    "aemiswift",
+    "aemiutilities",
+    "aemiui",
+    "aemiglass",
+}
 eligible = [
     r
     for r in discovered
     if not r.get("fork")
     and not r.get("archived")
-    and r.get("name") not in excluded
+    and (r.get("name") or "").lower() not in excluded
     and not (r.get("description") or "").startswith("Read-only push mirror")
 ]
 

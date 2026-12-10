@@ -27,6 +27,11 @@ struct StudioGitHubRepo: Decodable, Sendable, Hashable {
 }
 
 enum StudioGitHub {
+    static let excludedRepoNames: Set<String> = [
+        "aemi-studio.github.io", ".github",
+        "aemiswift", "aemiutilities", "aemiui", "aemiglass"
+    ]
+
     static func loadSnapshot(root: String) -> [String: StudioGitHubRepo] {
         let url = URL(fileURLWithPath: root).appendingPathComponent("_data/github.json")
         guard
@@ -41,6 +46,7 @@ enum StudioGitHub {
         let candidates = repos.compactMap { key, repo -> (key: String, repo: StudioGitHubRepo, pushedDate: Date)? in
             guard
                 repo.owner == "Aemi-Studio",
+                !excludedRepoNames.contains(repo.name.lowercased()),
                 let date = try? Date.ISO8601FormatStyle().parse(repo.pushed)
             else { return nil }
             return (key, repo, date)

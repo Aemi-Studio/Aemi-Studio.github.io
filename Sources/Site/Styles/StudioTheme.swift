@@ -42,7 +42,7 @@ enum StudioTheme {
     }
 
     static var styleSheet: AemiCSS.StyleSheet {
-        ThemeStyleSheet.base + overrides + hoverTaxonomySheet + StudioTouchStyles.sheet
+        ThemeStyleSheet.base + overrides + StudioCatalogStyles.sheet + hoverTaxonomySheet + StudioTouchStyles.sheet
     }
 
     private static var overrides: AemiCSS.StyleSheet {

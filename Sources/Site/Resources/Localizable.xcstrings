@@ -481,6 +481,134 @@
           }
         }
       }
+    },
+    "meta.oss_description": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open-source Swift packages, apps, and developer tools maintained by Aemi Studio."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Packages Swift, apps et outils open source maintenus par Aemi Studio."
+          }
+        }
+      }
+    },
+    "oss.lede": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public Swift packages, open-source apps, and shared developer infrastructure."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Packages Swift publics, apps open source et outils partagés."
+          }
+        }
+      }
+    },
+    "oss.github_org": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub organization"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organisation GitHub"
+          }
+        }
+      }
+    },
+    "oss.github_desc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse all Aemi Studio repositories, releases, and Swift packages directly on GitHub."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parcourir tous les dépôts, versions et packages Swift d’Aemi Studio sur GitHub."
+          }
+        }
+      }
+    },
+    "oss.live_service": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live service"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service en ligne"
+          }
+        }
+      }
+    },
+    "oss.apple_docs_desc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public searchable mirror, REST API & MCP server for Apple developer documentation, SF Symbols & WWDC."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miroir public consultable, API REST et serveur MCP pour la documentation Apple, SF Symbols et WWDC."
+          }
+        }
+      }
+    },
+    "oss.fallback_desc": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public Swift repository."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dépôt Swift public."
+          }
+        }
+      }
+    },
+    "og.oss_subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open-source Swift packages, apps, and developer tools."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Packages Swift, apps et outils open source."
+          }
+        }
+      }
     }
   }
 }

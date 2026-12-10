@@ -6,20 +6,22 @@ struct StudioHeader: ScopedView {
     func body(in scope: RenderScope) -> some View {
         let isFR = scope.effectiveLocaleIdentifier.languageCode == "fr"
         let homePath = isFR ? "/fr/" : "/"
+        let ossPath = isFR ? "/fr/open-source" : "/open-source"
         let privacyPath = isFR ? "/fr/privacy" : "/privacy"
+        let isOSS = scope.route.path == "/open-source" || scope.route.path == "/fr/open-source"
         let isPrivacy = scope.route.path == "/privacy" || scope.route.path == "/fr/privacy"
 
         return HTMLFlow {
-            HTMLFlow.a(href: homePath, classes: .class(StudioClasses.wordmark), .aria(.label, "Aemi Studio")) {
-                HTMLInteractiveSafe.span(classes: .class(StudioClasses.wmA)) { "aemi" }
-                HTMLInteractiveSafe.span(classes: .class(StudioClasses.wmB)) { "studio" }
+            a(href: homePath, classes: .class(StudioClasses.wordmark), .aria(.label, "Aemi Studio")) {
+                span { "aemi" }.class(StudioClasses.wmA)
+                span { "studio" }.class(StudioClasses.wmB)
             }
-            HTMLFlow.nav(.aria(.label, "Site")) {
-                HTMLFlow.a(href: "\(homePath)#apps") { Text(.navApps) }
-                HTMLFlow.a(href: "\(homePath)#lab") { Text(.navLab) }
-                HTMLFlow.a(href: privacyPath) { Text(.navPrivacy) }
-                    .ariaCurrent(isPrivacy ? .page : nil)
-                HTMLFlow.a(href: alternatePath) { Text(.navLangOther) }
+            nav(.aria(.label, "Site")) {
+                a(href: "\(homePath)#apps") { Text(.navApps) }
+                a(href: "\(homePath)#lab") { Text(.navLab) }
+                a(href: ossPath) { Text(.navOss) }.ariaCurrent(isOSS ? .page : nil)
+                a(href: privacyPath) { Text(.navPrivacy) }.ariaCurrent(isPrivacy ? .page : nil)
+                a(href: alternatePath) { Text(.navLangOther) }
             }
         }
     }

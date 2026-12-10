@@ -14,8 +14,8 @@ struct StudioFooter: ScopedView {
             div {
                 a(href: home) { Text(.navApps) }
                 a(href: "\(home)#lab") { Text(.navLab) }
+                a(href: "\(prefix)/open-source") { Text(.navOss) }
                 a(href: "\(prefix)/privacy") { Text(.navPrivacy) }
-                a(href: "https://github.com/Aemi-Studio") { Text(.navOss) }
             }
             .class(StudioClasses.footerLinks)
             div {

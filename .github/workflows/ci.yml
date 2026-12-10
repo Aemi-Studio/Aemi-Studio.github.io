@@ -90,6 +90,8 @@ jobs:
         run: |
           test -f dist/index.html
           test -f dist/fr/index.html
+          test -f dist/open-source/index.html
+          test -f dist/fr/open-source/index.html
           test -f dist/privacy/index.html
           test -f dist/fr/privacy/index.html
           test -f dist/api/projects.json
@@ -160,6 +162,8 @@ jobs:
               "urlList": [
                 "https://aemi.studio/",
                 "https://aemi.studio/fr/",
+                "https://aemi.studio/open-source/",
+                "https://aemi.studio/fr/open-source/",
                 "https://aemi.studio/cami/",
                 "https://aemi.studio/nad/",
                 "https://aemi.studio/stations/",

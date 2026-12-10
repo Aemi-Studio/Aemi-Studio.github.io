@@ -24,12 +24,16 @@ struct AemiStudioSite: Site {
                 repos: StudioGitHub.loadSnapshot(root: FileManager.default.currentDirectoryPath)
             )
             $0.agentDiscovery = StudioAgentDiscovery.config
+            $0.features.optimizeSVGs = true
         }
     }
 
     func routes(in context: SiteBuildContext) throws -> [SitePageEntry] {
         let repos = StudioGitHub.loadSnapshot(root: context.rootDirectory)
         context.localizedEntries(basePath: "/", section: "pages") { HomePage(locale: $0, repos: repos) }
+        context.localizedEntries(basePath: "/open-source", section: "pages") {
+            OpenSourcePage(locale: $0, repos: repos)
+        }
         context.localizedEntries(basePath: "/privacy", section: "pages") { PrivacyPage(locale: $0) }
         for project in StudioCatalog.projects {
             let section = project.section == .apps ? "apps" : "lab"
