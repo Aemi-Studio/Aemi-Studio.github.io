@@ -2,9 +2,6 @@
   "swift": {
     "versions": ["6.4.1"]
   },
-  "runners": {
-    "macOS": ["macos-15"]
-  },
   "quality": {
     "paths": ["Sources"],
     "analyzers": ["deadwood", "dolly", "arcleak", "fcheck"],
