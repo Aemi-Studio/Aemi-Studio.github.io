@@ -25,7 +25,7 @@ struct OpenSourcePage: Page {
         let ranked = StudioGitHub.rankedRepos(from: repos)
 
         SiteShell {
-            StudioHeader(alternatePath: isFR ? "/open-source" : "/fr/open-source")
+            StudioHeader()
         } content: {
             h1 { Text(.navOss) }
             p { Text(.ossLede) }.class(StudioClasses.lede)
@@ -89,7 +89,7 @@ struct OpenSourcePage: Page {
                     }
                 }
             }
-            StudioFooter()
+            StudioFooter(alternatePath: isFR ? "/open-source" : "/fr/open-source")
         }
     }
 

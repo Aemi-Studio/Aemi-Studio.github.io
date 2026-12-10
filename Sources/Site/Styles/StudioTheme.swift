@@ -250,9 +250,9 @@ enum StudioTheme {
                             .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
                     }
                     .rule(.class(StudioClasses.studioFooter)) {
-                        flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space4)
-                        CSSRuleItem.justifyContent(.spaceBetween)
-                            .alignItems(.baseline)
+                        .display(.grid)
+                            .gridTemplateColumns(.minmax(.zero, .fr(1)))
+                            .gap(.var(ThemeVars.space3))
                             .margin(.blockStart, .var(ThemeVars.space7))
                             .fontSize(.rem(0.8125))
                             .color(.var(ThemeVars.muted))
@@ -264,7 +264,13 @@ enum StudioTheme {
                     }
                     .rule(.class(StudioClasses.footerLinks), .class(StudioClasses.footerMeta)) {
                         flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space4)
-                        CSSRuleItem.alignItems(.baseline)
+                        CSSRuleItem.alignItems(.center)
+                    }
+                    .rule(.class(StudioClasses.footerLinks) > .element("a").lastChild) {
+                        .media(.screen && .minWidth(.rem(40.01))) { .margin(.inlineStart, .auto) }
+                    }
+                    .rule(.class(StudioClasses.footerMeta)) {
+                        .justifyContent(.spaceBetween)
                     }
                     .rule(.class(StudioClasses.privacyBig)) { displayHeading(lineHeight: 1.1, weight: .medium) }
                     .rule(.class(StudioClasses.privacyDl)) {

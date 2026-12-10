@@ -15,7 +15,7 @@ struct PrivacyPage: Page {
     var body: some View {
         let isFR = locale.languageCode == "fr"
         SiteShell {
-            StudioHeader(alternatePath: isFR ? "/privacy" : "/fr/privacy")
+            StudioHeader()
         } content: {
             HTMLFlow.h1(classes: .class(StudioClasses.privacyBig)) { Text(.studioPrivacyStatement) }
             HTMLFlow.dl(classes: .class(StudioClasses.privacyDl)) {
@@ -28,7 +28,7 @@ struct PrivacyPage: Page {
                     HTMLFlow.a(href: "mailto:public@aemi.studio") { "public@aemi.studio" }
                 }
             }
-            StudioFooter()
+            StudioFooter(alternatePath: isFR ? "/privacy" : "/fr/privacy")
         }
     }
 }

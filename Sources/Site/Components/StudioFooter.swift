@@ -2,6 +2,8 @@ internal import Esperluette
 internal import Foundation
 
 struct StudioFooter: ScopedView {
+    let alternatePath: String
+
     private static var copyrightNotice: String {
         "© 2024–\(Calendar(identifier: .gregorian).component(.year, from: Date())) Aemi Studio"
     }
@@ -16,11 +18,17 @@ struct StudioFooter: ScopedView {
                 a(href: "\(home)#lab") { Text(.navLab) }
                 a(href: "\(prefix)/open-source") { Text(.navOss) }
                 a(href: "\(prefix)/privacy") { Text(.navPrivacy) }
+                a(href: "mailto:public@aemi.studio") { "public@aemi.studio" }
             }
             .class(StudioClasses.footerLinks)
             div {
-                a(href: "mailto:public@aemi.studio") { "public@aemi.studio" }
                 span { Self.copyrightNotice }
+                SiteLocaleSwitcher.englishFrench(
+                    currentLocale: scope.effectiveLocaleIdentifier,
+                    currentPath: scope.route.path,
+                    alternatePath: alternatePath,
+                    frenchFlag: .franceNavy
+                )
             }
             .class(StudioClasses.footerMeta)
         }

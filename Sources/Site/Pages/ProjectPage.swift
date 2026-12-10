@@ -26,7 +26,7 @@ struct ProjectPage: Page {
         let altPath = project.path(for: isFR ? .english : .french)
 
         SiteShell {
-            StudioHeader(alternatePath: altPath)
+            StudioHeader()
         } content: {
             HTMLFlow.div(classes: .class(StudioClasses.appHead)) {
                 HTMLFlow.img(src: project.icon, alt: "", width: 96, height: 96, .fetchPriority(.high))
@@ -102,7 +102,7 @@ struct ProjectPage: Page {
                 }
             }
             if project.isSoon { StudioFooter.soonFootnote }
-            StudioFooter()
+            StudioFooter(alternatePath: altPath)
         }
     }
 

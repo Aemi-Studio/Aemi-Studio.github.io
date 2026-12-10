@@ -30,7 +30,7 @@ struct HomePage: Page {
         let privacyPath = isFR ? "/fr/privacy" : "/privacy"
 
         SiteShell {
-            StudioHeader(alternatePath: isFR ? "/" : "/fr/")
+            StudioHeader()
         } content: {
             HTMLFlow.h1(classes: .class(StudioClasses.visuallyHidden)) { "Aemi Studio" }
             HTMLFlow.p(classes: .class(StudioClasses.lede)) { Text(.studioAbout) }
@@ -56,7 +56,7 @@ struct HomePage: Page {
             }
 
             StudioFooter.soonFootnote
-            StudioFooter()
+            StudioFooter(alternatePath: isFR ? "/" : "/fr/")
         }
     }
 

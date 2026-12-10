@@ -9,7 +9,7 @@ struct NotFoundPage: Page {
 
     var body: some View {
         SiteShell {
-            StudioHeader(alternatePath: "/fr/")
+            StudioHeader()
         } content: {
             HTMLFlow.h1 { "404" }
             HTMLFlow.p(classes: .class(StudioClasses.lede)) { "This page could not be found." }
@@ -19,7 +19,7 @@ struct NotFoundPage: Page {
                     HTMLInteractiveSafe.symbol("arrow.right")
                 }
             }
-            StudioFooter()
+            StudioFooter(alternatePath: "/fr/")
         }
     }
 }

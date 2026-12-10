@@ -82,22 +82,6 @@
         }
       }
     },
-    "nav.lang_other": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Français"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "English"
-          }
-        }
-      }
-    },
     "sec.team": {
       "localizations": {
         "en": {
