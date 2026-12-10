@@ -106,6 +106,7 @@ enum StudioCatalogStyles {
                     display(.grid)
                     gridTemplateColumns(.minmax(.zero, 1.fr))
                     gap(0.15.rem)
+                    Media(narrowQuery) { gap(.zero) }
                 }
                 Rule(StudioCatalogClasses.ossRow.css) {
                     ThemeStyleSheet.squircleRowHighlight
@@ -128,6 +129,10 @@ enum StudioCatalogStyles {
                         padding(.block, 0.6.rem)
                         padding(.inline, .zero)
                         margin(.inline, .zero)
+                        Media(fineHoverQuery) {
+                            padding(.inline, 0.55.rem)
+                            margin(.inline, -0.55.rem)
+                        }
                     }
                     Descendant(StudioCatalogClasses.ossName.css) {
                         fontSize(0.95.rem)
@@ -173,8 +178,8 @@ enum StudioCatalogStyles {
                         }
                     }
                 }
-                Rule(.class(StudioCatalogClasses.ossList.css) > (.element("li") + .element("li"))) {
-                    Media(narrowQuery) {
+                Media(narrowQuery) {
+                    Rule(.class(StudioCatalogClasses.ossList.css) > (.element("li") + .element("li"))) {
                         position(.relative)
                         Before {
                             content(.string(""))
@@ -185,7 +190,18 @@ enum StudioCatalogStyles {
                             borderRadius(.zero)
                             background(ThemeVars.rule)
                             pointerEvents(.none)
+                            transition("opacity", 140.ms, .ease)
+                            Media(.raw("(prefers-reduced-motion:reduce)")) { transitionNone() }
                         }
+                    }
+                    Media(fineHoverQuery) {
+                        Rule(
+                            .list([
+                                .class(StudioCatalogClasses.ossList.css) > .element("li").hover.before,
+                                .class(StudioCatalogClasses.ossList.css)
+                                    > (.element("li").hover + .element("li").before)
+                            ])
+                        ) { opacity(0) }
                     }
                 }
             }

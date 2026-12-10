@@ -1,7 +1,7 @@
 internal import Esperluette
 
 /// Top studio header: B3 chevron back link on subpages (`‹ Back` / `‹ Retour`), `aemistudio` wordmark on home,
-/// and clean nav without language clutter (moved to Footer L7 in `StudioFooter`).
+/// and minimal 2-item nav (`Open Source · Privacy`) with Apps/Lab anchor links in `StudioFooter`.
 struct StudioHeader: ScopedView {
     func body(in scope: RenderScope) -> some View {
         let isFR = scope.effectiveLocaleIdentifier.languageCode == "fr"
@@ -22,8 +22,6 @@ struct StudioHeader: ScopedView {
                 span { "studio" }.class(StudioClasses.wmB)
             }
             nav(.aria(.label, "Site")) {
-                a(href: "\(homePath)#apps") { Text(.navApps) }
-                a(href: "\(homePath)#lab") { Text(.navLab) }
                 a(href: ossPath) { Text(.navOss) }.ariaCurrent(isOSS ? .page : nil)
                 a(href: privacyPath) { Text(.navPrivacy) }.ariaCurrent(isPrivacy ? .page : nil)
             }
