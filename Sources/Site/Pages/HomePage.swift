@@ -89,7 +89,11 @@ struct HomePage: Page {
                     HTMLInteractiveSafe.sup { "*" }
                 }
             } else if let store = project.appStoreURL {
-                HTMLFlow.a(href: store, classes: .class(StudioClasses.appStatus)) { "App Store" }
+                HTMLFlow.a(
+                    href: store,
+                    classes: .class(StudioClasses.appStatus),
+                    .aria(.label, .verbatim("App Store — \(project.name)"))
+                ) { "App Store" }
             }
         }
     }
