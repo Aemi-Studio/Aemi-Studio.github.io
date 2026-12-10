@@ -59,8 +59,19 @@ enum StudioAgentDiscovery {
                 "check the status endpoint and OpenAPI specification of aemi.studio"
             ]
             $0.llmsQueries = [
-                "get an overview of Aemi Studio's apps and privacy policy",
+                "get an overview of Aemi Studio's apps, open-source repos, and privacy policy",
                 "find Markdown links for every English and French page on aemi.studio"
+            ]
+            $0.extraCatalogEntries = [
+                AgentCatalogLink(
+                    identifier: "urn:air:apple-docs.everest.mt:mcp",
+                    displayName: "Apple Developer Documentation MCP Server",
+                    mediaType: "application/vnd.mcp.server-card+json",
+                    url: "https://apple-docs.everest.mt/.well-known/mcp/server-card.json",
+                    representativeQueries: [
+                        "search Apple developer documentation for SwiftUI, UIKit, Metal, and Foundation"
+                    ]
+                )
             ]
         }
     }

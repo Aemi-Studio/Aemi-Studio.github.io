@@ -1,22 +1,26 @@
 internal import Esperluette
+internal import Foundation
 
 struct StudioFooter: ScopedView {
+    private static var copyrightNotice: String {
+        "© 2024–\(Calendar(identifier: .gregorian).component(.year, from: Date())) Aemi Studio"
+    }
+
     func body(in scope: RenderScope) -> some View {
-        let isFR = scope.effectiveLocaleIdentifier.languageCode == "fr"
-        let homePath = isFR ? "/fr/" : "/"
-        let privacyPath = isFR ? "/fr/privacy" : "/privacy"
+        let prefix = scope.effectiveLocaleIdentifier.languageCode == "fr" ? "/fr" : ""
+        let home = "\(prefix)/"
 
         return footer {
             div {
-                a(href: homePath) { Text(.navApps) }
-                a(href: "\(homePath)#lab") { Text(.navLab) }
-                a(href: privacyPath) { Text(.navPrivacy) }
+                a(href: home) { Text(.navApps) }
+                a(href: "\(home)#lab") { Text(.navLab) }
+                a(href: "\(prefix)/privacy") { Text(.navPrivacy) }
                 a(href: "https://github.com/Aemi-Studio") { Text(.navOss) }
             }
             .class(StudioClasses.footerLinks)
             div {
                 a(href: "mailto:public@aemi.studio") { "public@aemi.studio" }
-                span { "© Aemi Studio" }
+                span { Self.copyrightNotice }
             }
             .class(StudioClasses.footerMeta)
         }

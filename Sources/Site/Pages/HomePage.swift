@@ -3,20 +3,25 @@ internal import Esperluette
 struct HomePage: Page {
     static let routePath = "/"
     let locale: LocaleIdentifier
+    let repos: [String: StudioGitHubRepo]
 
     var metadata: PageMetadata {
         let org = SchemaOrganization(
             name: "Aemi Studio",
             url: "https://aemi.studio",
             email: "mailto:public@aemi.studio",
-            sameAs: ["https://github.com/Aemi-Studio"],
+            sameAs: ["https://github.com/Aemi-Studio", "https://gcqd.fr", "https://apple-docs.everest.mt"],
             founder: .person(name: "Guillaume Coquard", url: "https://gcqd.fr")
         )
+        var ld = [JSONLDEncoder.encode(org)]
+        if let catalogLD = ProjectCatalogExports.catalogJSONLD(repos: repos) {
+            ld.append(catalogLD)
+        }
         return PageMetadata(
             title: "Aemi Studio",
             description: L10n.string(.metaHomeDescription, locale: locale),
             openGraphImage: "https://aemi.studio/assets/og/home-\(locale.languageCode).png",
-            jsonLD: [JSONLDEncoder.encode(org)]
+            jsonLD: ld
         )
     }
 
