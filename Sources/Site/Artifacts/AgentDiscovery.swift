@@ -69,7 +69,8 @@ enum StudioAgentDiscovery {
                     mediaType: "application/vnd.mcp.server-card+json",
                     url: "https://apple-docs.everest.mt/.well-known/mcp/server-card.json",
                     representativeQueries: [
-                        "search Apple developer documentation for SwiftUI, UIKit, Metal, and Foundation"
+                        "search Apple developer documentation for SwiftUI, UIKit, Metal, and Foundation",
+                        "look up SF Symbols, Human Interface Guidelines, and WWDC transcripts"
                     ]
                 )
             ]
