@@ -31,9 +31,10 @@ struct OpenSourcePage: Page {
             p { Text(.ossLede) }.class(StudioClasses.lede)
 
             div {
+                let repoCount = ranked.count.formatted(.number.locale(locale.foundationLocale))
                 serviceCard(
                     eyebrow: .ossGithubOrg,
-                    badge: "\(ranked.count) repos",
+                    badge: isFR ? "\(repoCount) dépôts" : "\(repoCount) repos",
                     title: "github.com/Aemi-Studio",
                     href: "https://github.com/Aemi-Studio",
                     desc: .ossGithubDesc
