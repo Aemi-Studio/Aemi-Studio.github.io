@@ -21,6 +21,7 @@
   "projects": [
     {
       "slug": "cami",
+      "aliases": ["/calendar", "/cami-calendar"],
       "name": "Cami Calendar",
       "section": "apps",
       "subtitle": { "en": "Calendar widget", "fr": "Widget calendrier" },
@@ -41,6 +42,7 @@
     },
     {
       "slug": "nad",
+      "aliases": ["/ad-blocker", "/nad-blocker", "/adblocker", "/nadblocker"],
       "name": "Nad",
       "section": "apps",
       "subtitle": { "en": "Ad & tracker blocker for Safari", "fr": "Bloqueur de pubs & trackers pour Safari" },
@@ -63,6 +65,7 @@
     },
     {
       "slug": "stations",
+      "aliases": ["/stations-people-radio", "/people-radio", "/music"],
       "name": "Stations",
       "section": "apps",
       "subtitle": { "en": "People’s radio", "fr": "La radio des gens" },

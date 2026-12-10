@@ -1,9 +1,15 @@
 internal import Esperluette
 
 @Page("/")
-struct HomePage {
+struct HomePage: Page {
+    enum Anchor: String, PageAnchor {
+        case apps
+        case lab
+        case team
+        case privacy
+    }
+
     @Environment(\.localeIdentifier) private var locale
-    @Environment(\.route) private var route
     @Environment(\.studioRepos) private var repos
 
     var metadata: PageMetadata {
@@ -33,23 +39,23 @@ struct HomePage {
             h1("Aemi Studio").class(StudioClasses.visuallyHidden)
             p { Text(.studioAbout) }.class(StudioClasses.lede)
 
-            shelfSection(id: "apps", title: .localized(.navApps), projects: StudioCatalog.apps) {
+            shelfSection(anchor: .apps, title: .localized(.navApps), projects: StudioCatalog.apps) {
                 p { Text(.studioInProgress) }.class(StudioClasses.sectionNote)
             }
 
-            shelfSection(id: "lab", title: .localized(.navLab), projects: StudioCatalog.lab) {
+            shelfSection(anchor: .lab, title: .localized(.navLab), projects: StudioCatalog.lab) {
                 StudioFooter.academyNote(plural: true, classes: .class(StudioClasses.sectionNote))
             }
 
-            SiteLedgerSection(id: "team", title: .localized(.secTeam)) {
+            SiteLedgerSection(anchor: Anchor.team, title: .localized(.secTeam)) {
                 ContributorsGrid(credits: StudioCatalog.studioTeam)
             }
 
-            SiteLedgerSection(id: "privacy", title: .localized(.navPrivacy)) {
+            SiteLedgerSection(anchor: Anchor.privacy, title: .localized(.navPrivacy)) {
                 p {
                     Text(.studioPrivacyStatement)
                     " "
-                    a(href: route.href("/privacy")) { Text(.navPrivacyPolicy) }
+                    SiteLink(to: PrivacyPage.self) { Text(.navPrivacyPolicy) }
                 }
             }
 
@@ -59,12 +65,12 @@ struct HomePage {
     }
 
     private func shelfSection(
-        id: String,
+        anchor: Anchor,
         title: HTMLTextValue,
         projects: [StudioProject],
         note: () -> HTMLFlow
     ) -> SiteLedgerSection {
-        SiteLedgerSection(id: id, title: title) {
+        SiteLedgerSection(anchor: anchor, title: title) {
             ul {
                 for project in projects { appRow(project) }
             }
@@ -77,7 +83,7 @@ struct HomePage {
         li {
             img(src: project.icon, alt: "", width: 52, height: 52)
             span {
-                a(project.name, href: project.path(for: locale)).class(StudioClasses.appTitle)
+                SiteLink(to: project, classes: .class(StudioClasses.appTitle)) { project.name }
                 span(project.shelfLine.text(for: locale)).class(StudioClasses.appDesc)
             }
             if project.isSoon {

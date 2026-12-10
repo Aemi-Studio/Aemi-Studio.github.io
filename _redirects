@@ -1,16 +1,3 @@
-# App & lab canonical aliases
-/calendar /cami 301
-/cami-calendar /cami 301
-/stations-people-radio /stations 301
-/people-radio /stations 301
-/music /stations 301
-/ad-blocker /nad 301
-/nad-blocker /nad 301
-/adblocker /nad 301
-/nadblocker /nad 301
-/pasitea /lab/pasitea 301
-/bilbary /lab/bilbary 301
-
 # Live App Store shortcuts
 /cami/app-store https://apps.apple.com/app/cami-calendar/id6472549901 301
 /cami/appstore https://apps.apple.com/app/cami-calendar/id6472549901 301

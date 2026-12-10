@@ -1,9 +1,11 @@
 internal import Esperluette
 
-struct ProjectPage: Page {
-    static let routePath = "/project"
+struct ProjectPage: DynamicPage {
     @Environment(\.localeIdentifier) private var locale
     let project: StudioProject
+
+    var route: StudioProject { project }
+    var instanceAliases: [RouteAlias] { project.aliases }
 
     var metadata: PageMetadata {
         let app = SchemaSoftwareApplication(

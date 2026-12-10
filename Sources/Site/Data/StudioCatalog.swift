@@ -1,11 +1,12 @@
 internal import Esperluette
 internal import Foundation
 
-struct StudioProject: Sendable, Hashable {
+struct StudioProject: SiteRoute {
     enum Section: String, Decodable, Sendable, Hashable { case apps, lab }
 
     let slug: String
     let routeBase: String
+    let aliases: [RouteAlias]
     let name: String
     let icon: String
     let section: Section
@@ -24,6 +25,8 @@ struct StudioProject: Sendable, Hashable {
     let earlierContributors: [Credit]
     let contributors: [Credit]
 
+    var routePath: String { routeBase }
+
     func path(for locale: LocaleIdentifier) -> String {
         locale.languageCode == "fr" ? "/fr\(routeBase)" : routeBase
     }
@@ -38,6 +41,7 @@ enum StudioCatalog {
         }
         struct RawProject: Decodable {
             let slug, name: String
+            let aliases: [String]?
             let section: StudioProject.Section
             let subtitle, shelfLine, body: Bilingual
             let isSoon: Bool?
@@ -87,6 +91,7 @@ enum StudioCatalog {
             StudioProject(
                 slug: p.slug,
                 routeBase: p.section == .lab ? "/lab/\(p.slug)" : "/\(p.slug)",
+                aliases: (p.aliases ?? []).map { RouteAlias($0) },
                 name: p.name,
                 icon: "/assets/images/icon-\(p.slug).webp",
                 section: p.section,

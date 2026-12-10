@@ -2,20 +2,17 @@ internal import Esperluette
 internal import Foundation
 
 struct StudioFooter: View {
-    @Environment(\.route) private var route
-
     private static var copyrightNotice: String {
         "© 2024–\(Calendar(identifier: .gregorian).component(.year, from: Date())) Aemi Studio"
     }
 
     var body: some View {
-        let home = route.href("/")
         footer {
             div {
-                a(href: home) { Text(.navApps) }
-                a(href: "\(home)#lab") { Text(.navLab) }
-                a(href: route.href("/open-source")) { Text(.navOss) }
-                a(href: route.href("/privacy")) { Text(.navPrivacy) }
+                SiteLink(to: HomePage.self) { Text(.navApps) }
+                SiteLink(to: HomePage.self, anchor: .lab) { Text(.navLab) }
+                SiteLink(to: OpenSourcePage.self) { Text(.navOss) }
+                SiteLink(to: PrivacyPage.self) { Text(.navPrivacy) }
                 a("public@aemi.studio", href: "mailto:public@aemi.studio")
             }
             .class(StudioClasses.footerLinks)

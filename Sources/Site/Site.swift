@@ -15,6 +15,7 @@ struct AemiStudioSite: Site {
             locales: [.english, .french],
             styleSheet: StudioTheme.styleSheet
         ) {
+            $0.aliasGenerators.append(.stripPrefix("/lab"))
             $0.additionalKnownPaths = [
                 "/api/projects.json",
                 "/\(ProjectCatalogExports.indexNowKey).txt"
@@ -32,15 +33,12 @@ struct AemiStudioSite: Site {
     }
 
     @SiteRouteBuilder
-    func routes(in context: SiteBuildContext) throws -> [SitePageEntry] {
+    func routes(in _: SiteBuildContext) throws -> [SitePageEntry] {
         HomePage()
         OpenSourcePage()
         PrivacyPage()
         for project in StudioCatalog.projects {
-            let section = project.section == .apps ? "apps" : "lab"
-            context.localizedEntries(basePath: project.routeBase, section: section) { _ in
-                ProjectPage(project: project)
-            }
+            ProjectPage(project: project)
         }
         NotFoundPage()
     }

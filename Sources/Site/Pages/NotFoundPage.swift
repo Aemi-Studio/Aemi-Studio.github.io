@@ -1,7 +1,7 @@
 internal import Esperluette
 
-@Page("/404.html", localized: false, section: "error")
-struct NotFoundPage {
+@Page(error: .notFound)
+struct NotFoundPage: Page {
     var metadata: PageMetadata {
         PageMetadata(title: "404 · Aemi Studio", description: "Page not found.")
     }
