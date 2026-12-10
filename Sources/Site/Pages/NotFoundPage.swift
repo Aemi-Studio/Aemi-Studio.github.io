@@ -12,13 +12,6 @@ struct NotFoundPage {
         } content: {
             h1("404")
             p("This page could not be found.").class(StudioClasses.lede)
-            p {
-                a(href: "/") {
-                    "Back to Aemi Studio"
-                    symbol("arrow.right")
-                }
-            }
-            .class(StudioClasses.sectionNote)
             StudioFooter()
         }
     }
