@@ -75,7 +75,7 @@ enum StudioTouchStyles {
                                 }
                         }
                         .rule(.class(StudioClasses.appRow)) { .minSize(.block, .px(44)) }
-                        .rule(.class(StudioClasses.appStatus)) {
+                        .rule(.compound([.element("a"), .class(StudioClasses.appStatus)])) {
                             touchInlineLink
                             CSSRuleItem.padding(.inline, .rem(0.45))
                                 .margin(.inlineEnd, .rem(-0.45))

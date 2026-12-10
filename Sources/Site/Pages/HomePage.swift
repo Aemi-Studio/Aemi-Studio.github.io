@@ -78,8 +78,8 @@ struct HomePage: Page {
                 }
                 HTMLPhrasing.span(classes: .class(StudioClasses.appDesc)) { project.shelfLine.text(for: locale) }
             }
-            if project.isSoon, let tf = project.testFlightURL {
-                HTMLFlow.a(href: tf, classes: .class(StudioClasses.appStatus)) {
+            if project.isSoon {
+                HTMLFlow.span(classes: .class(StudioClasses.appStatus)) {
                     Text(.studioSoon)
                     HTMLInteractiveSafe.sup { "*" }
                 }
