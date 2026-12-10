@@ -16,7 +16,8 @@ struct StudioHeader: ScopedView {
                 homePath: homePath,
                 mode: .chevronBack,
                 classes: .class(StudioClasses.wordmark),
-                ariaLabel: "Aemi Studio"
+                ariaLabel: "Aemi Studio",
+                backLabel: .localized(.navBack)
             ) {
                 span { "aemi" }.class(StudioClasses.wmA)
                 span { "studio" }.class(StudioClasses.wmB)

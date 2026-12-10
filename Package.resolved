@@ -1,5 +1,5 @@
 {
-  "originHash" : "867876c7e1944ed88c93dfae64d8e04e81bcde68320508118d6a9263954fc139",
+  "originHash" : "010cd9d089299018863d4152a9eaa18910d637e07c49f93509b04d238c39a569",
   "pins" : [
     {
       "identity" : "aemi",
@@ -96,8 +96,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/Esperluette.git",
       "state" : {
-        "branch" : "main",
-        "revision" : "fc25408a37ceacdaa26e490c442954b47f04b0c2"
+        "revision" : "c119af79e4b423039afaa56da4c494d675c32d2f",
+        "version" : "1.0.0"
       }
     },
     {
