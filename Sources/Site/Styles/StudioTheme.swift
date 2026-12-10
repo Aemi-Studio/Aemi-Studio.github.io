@@ -214,7 +214,8 @@ enum StudioTheme {
                             }
                     }
                     .rule(.class(ThemeClasses.railTrack)) {
-                        .display(.flex)
+                        .custom("--rail-gap", "var(--space-3)")
+                            .display(.flex)
                             .alignItems(.center)
                             .gap(.var(ThemeVars.space3))
                             .padding(.zero)
