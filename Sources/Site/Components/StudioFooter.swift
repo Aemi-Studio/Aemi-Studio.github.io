@@ -6,35 +6,39 @@ struct StudioFooter: ScopedView {
         let homePath = isFR ? "/fr/" : "/"
         let privacyPath = isFR ? "/fr/privacy" : "/privacy"
 
-        return HTMLFlow.footer(classes: .class(StudioClasses.studioFooter)) {
-            HTMLFlow.div(classes: .class(StudioClasses.footerLinks)) {
-                HTMLFlow.a(href: homePath) { Text(.navApps) }
-                HTMLFlow.a(href: "\(homePath)#lab") { Text(.navLab) }
-                HTMLFlow.a(href: privacyPath) { Text(.navPrivacy) }
-                HTMLFlow.a(href: "https://github.com/Aemi-Studio") { Text(.navOss) }
+        return footer {
+            div {
+                a(href: homePath) { Text(.navApps) }
+                a(href: "\(homePath)#lab") { Text(.navLab) }
+                a(href: privacyPath) { Text(.navPrivacy) }
+                a(href: "https://github.com/Aemi-Studio") { Text(.navOss) }
             }
-            HTMLFlow.div(classes: .class(StudioClasses.footerMeta)) {
-                HTMLFlow.a(href: "mailto:public@aemi.studio") { "public@aemi.studio" }
-                HTMLFlow.span { "© Aemi Studio" }
+            .class(StudioClasses.footerLinks)
+            div {
+                a(href: "mailto:public@aemi.studio") { "public@aemi.studio" }
+                span { "© Aemi Studio" }
             }
+            .class(StudioClasses.footerMeta)
         }
+        .class(StudioClasses.studioFooter)
     }
 
     static func academyNote(plural: Bool, classes: ClassList) -> HTMLFlow {
-        HTMLFlow.p(classes: classes) {
+        p(classes: classes) {
             Text(plural ? .studioAcademyPrefixPlural : .studioAcademyPrefix)
-            HTMLPhrasing.a(href: "https://developeracademy.unina.it") { "Apple Developer Academy" }
+            a(href: "https://developeracademy.unina.it") { "Apple Developer Academy" }
             Text(.studioAcademySuffix)
         }
     }
 
     static var soonFootnote: HTMLFlow {
-        HTMLFlow.div(classes: .class(StudioClasses.footnotes)) {
-            HTMLFlow.p {
-                HTMLPhrasing.sup { "*" }
+        div {
+            p {
+                sup { "*" }
                 " "
                 Text(.studioSoonNote)
             }
         }
+        .class(StudioClasses.footnotes)
     }
 }

@@ -1,10 +1,7 @@
 internal import Esperluette
 
 extension StudioTheme {
-    /// Unified 3-tier hover taxonomy and inter-row divider dissolution for `aemi.studio`:
-    /// - Tier 1: `.app-row`, `.person` (full-row squircle highlight)
-    /// - Tier 2: `.masthead a`, `footer a`, `a.app-status`, `dd a`, standalone `main > .section-note a` (tight squircle pill, no underline)
-    /// - Tier 3: `.lede a`, `.ledger p a`, `.app-partner a`, `.footnotes a`, `main > p a` (W1 clone prose pill whose quiet underline dissolves)
+    /// Unified 3-tier hover taxonomy and inter-row divider dissolution for `aemi.studio` (v3 statement DSL).
     static var hoverTaxonomySheet: AemiCSS.StyleSheet {
         ThemeStyleSheet.squirclePillRules(
             for: [
@@ -17,22 +14,22 @@ extension StudioTheme {
             + ThemeStyleSheet.prosePillRules(
                 for: [
                     .class(StudioClasses.lede) >> .element("a"),
-                    (.class(ThemeClasses.ledger) >> .element("p")) >> .element("a"),
+                    .class(ThemeClasses.ledger).descendant(.element("p")).descendant(.element("a")),
                     .class(StudioClasses.appPartner) >> .element("a"),
                     .class(StudioClasses.footnotes) >> .element("a"),
                     (.element("main") > .element("p")) >> .element("a")
                 ],
                 in: .overrides
             )
-            + AemiCSS.StyleSheet {
-                .layer(.overrides) {
-                    .media(.raw("(hover:hover) and (pointer:fine)")) {
-                        .rule(
+            + StyleSheet {
+                Layer(.overrides) {
+                    Media(.raw("(hover:hover) and (pointer:fine)")) {
+                        Rule(
                             .list([
                                 .class(StudioClasses.appRow).hover.before,
                                 .class(StudioClasses.appRow).hover + .class(StudioClasses.appRow).before
                             ])
-                        ) { .opacity(0) }
+                        ) { opacity(0) }
                     }
                 }
             }
