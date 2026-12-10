@@ -32,7 +32,8 @@ enum StudioCatalogStyles {
                     display(.grid)
                     gridTemplateColumns(.minmax(.zero, 1.fr), .minmax(.zero, 1.fr))
                     gap(ThemeVars.space3)
-                    margin(.blockEnd, ThemeVars.space5)
+                    margin(.blockStart, -0.75.rem)
+                    margin(.blockEnd, 1.75.rem)
                     Media(narrowQuery) { gridTemplateColumns(.minmax(.zero, 1.fr)) }
                 }
                 Rule(StudioCatalogClasses.ossService.css) {

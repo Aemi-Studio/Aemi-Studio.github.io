@@ -40,20 +40,17 @@ enum StudioTouchStyles {
                         .rule(.class(StudioClasses.studioFooter)) {
                             .display(.grid)
                                 .gridTemplateColumns(.minmax(.zero, .fr(1)))
+                                .padding(.blockStart, .var(ThemeVars.space3))
                                 .gap(.var(ThemeVars.space3))
                         }
                         .rule(.class(StudioClasses.footerLinks)) {
-                            .gap(.rem(0.25), .var(ThemeVars.space4))
+                            .gap(.rem(0.35), .var(ThemeVars.space4))
                         }
                         .rule(.class(StudioClasses.footerMeta)) {
-                            .justifyContent(.spaceBetween)
+                            StudioTheme.topHairlineRule(pad: ThemeVars.space3)
+                            CSSRuleItem.justifyContent(.spaceBetween)
                                 .alignItems(.center)
                                 .gap(.var(ThemeVars.space3))
-                                .padding(.blockStart, .var(ThemeVars.space2))
-                                .custom(
-                                    "border-block-start",
-                                    "1px solid color-mix(in oklab,var(--rule) 60%,transparent)"
-                                )
                         }
                         .rule(.class(StudioClasses.privacyDl)) {
                             .gridTemplateColumns(.length(.fr(1)))
@@ -79,6 +76,10 @@ enum StudioTouchStyles {
                             touchInlineLink
                             CSSRuleItem.padding(.inline, .rem(0.45))
                                 .margin(.inlineEnd, .rem(-0.45))
+                        }
+                        .rule(.class(StudioClasses.studioFooter)) {
+                            .padding(.blockStart, .var(ThemeVars.space1))
+                                .gap(.var(ThemeVars.space1))
                         }
                         .rule(.class(StudioClasses.footerLinks)) {
                             .margin(.inline, .rem(-0.35))

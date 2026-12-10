@@ -41,6 +41,11 @@ enum StudioTheme {
             .descendant(.element("img")) { .width(.rem(iconRem)).height(.rem(iconRem)) }
     }
 
+    static func topHairlineRule(pad: CSSVariable<CSSLength>) -> CSSRuleItem {
+        CSSRuleItem.padding(.blockStart, .var(pad))
+            .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
+    }
+
     static var styleSheet: AemiCSS.StyleSheet {
         ThemeStyleSheet.base + overrides + StudioCatalogStyles.sheet + hoverTaxonomySheet + StudioTouchStyles.sheet
     }
@@ -245,12 +250,12 @@ enum StudioTheme {
                             }
                     }
                     .rule(.class(StudioClasses.footnotes)) {
-                        .margin(.blockStart, .var(ThemeVars.space7))
-                            .padding(.blockStart, .var(ThemeVars.space3))
-                            .border(.blockStart, .px(1), .solid, .var(ThemeVars.rule))
+                        CSSRuleItem.margin(.blockStart, .var(ThemeVars.space7))
+                        topHairlineRule(pad: ThemeVars.space3)
                     }
                     .rule(.class(StudioClasses.studioFooter)) {
-                        .display(.grid)
+                        topHairlineRule(pad: ThemeVars.space4)
+                        CSSRuleItem.display(.grid)
                             .gridTemplateColumns(.minmax(.zero, .fr(1)))
                             .gap(.var(ThemeVars.space3))
                             .margin(.blockStart, .var(ThemeVars.space7))
@@ -261,6 +266,9 @@ enum StudioTheme {
                                     .transition("color", .ms(140), .ease)
                                     .hover { .color(.var(ThemeVars.fg)) }
                             }
+                    }
+                    .rule(.class(StudioClasses.footnotes) + .class(StudioClasses.studioFooter)) {
+                        .margin(.blockStart, .var(ThemeVars.space4))
                     }
                     .rule(.class(StudioClasses.footerLinks), .class(StudioClasses.footerMeta)) {
                         flexWrapRow(gapBlock: ThemeVars.space2, gapInline: ThemeVars.space4)
