@@ -214,7 +214,7 @@ enum StudioTheme {
                             .borderRadius(.px(12))
                             .border(.px(1), .solid, .var(ThemeVars.rule))
                             .supports(.supportsCornerShape(.squircle)) {
-                                .cornerShape(.superellipse(1.65))
+                                .cornerShape(.squircle)
                                     .borderRadius(.px(15))
                             }
                     }
