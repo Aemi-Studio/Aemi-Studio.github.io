@@ -67,7 +67,7 @@ struct HomePage: Page {
         note: () -> HTMLFlow
     ) -> SiteLedgerSection {
         SiteLedgerSection(id: id, title: title) {
-            HTMLFlow.ul(.role(.list)) {
+            HTMLFlow.ul(classes: .class(ThemeClasses.plainList)) {
                 HTMLListItems.forEach(projects) { project in appRow(project) }
             }
             note()

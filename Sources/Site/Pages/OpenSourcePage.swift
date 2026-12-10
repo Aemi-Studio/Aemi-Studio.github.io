@@ -50,7 +50,8 @@ struct OpenSourcePage: Page {
 
             section(.aria(.labelledby, "oss-repos")) {
                 h2(id: "oss-repos") { Text(.navOss) }.class(StudioClasses.visuallyHidden)
-                ul(classes: .class(StudioCatalogClasses.ossList.css), .role(.list)) {
+                ul(classes: ClassList([.cssClass(StudioCatalogClasses.ossList.css), .cssClass(ThemeClasses.plainList)]))
+                {
                     for entry in ranked {
                         let repo = entry.repo
                         let catalogMatch = StudioCatalog.projects.first {

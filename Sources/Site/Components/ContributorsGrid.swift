@@ -5,7 +5,7 @@ struct ContributorsGrid: ScopedView {
 
     func body(in scope: RenderScope) -> some View {
         let locale = scope.effectiveLocaleIdentifier
-        return HTMLFlow.ul(classes: .class(StudioClasses.people), .role(.list)) {
+        return HTMLFlow.ul(classes: ClassList([.cssClass(StudioClasses.people), .cssClass(ThemeClasses.plainList)])) {
             HTMLListItems.forEach(credits) { credit in
                 HTMLListItems.li {
                     HTMLFlow.a(href: credit.person.url, classes: .class(StudioClasses.person)) {

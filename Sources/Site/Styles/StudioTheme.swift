@@ -225,7 +225,7 @@ enum StudioTheme {
                             .gap(.var(ThemeVars.space3))
                             .padding(.zero)
                             .margin(.zero)
-                            .listStyleNone()
+                            .custom("list-style-type", "\"\"")
                             .child(.element("li")) {
                                 .flexNone().scrollSnapAlign(.start)
                             }

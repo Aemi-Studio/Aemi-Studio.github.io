@@ -101,7 +101,7 @@ enum StudioCatalogStyles {
         StyleSheet {
             Layer(.overrides) {
                 Rule(StudioCatalogClasses.ossList.css) {
-                    listStyleNone()
+                    custom("list-style-type", "\"\"")
                     margin(.zero)
                     padding(.zero)
                     display(.grid)
