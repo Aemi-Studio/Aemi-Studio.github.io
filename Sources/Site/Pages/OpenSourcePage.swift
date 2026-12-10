@@ -19,7 +19,6 @@ struct OpenSourcePage {
         )
     }
 
-    @ViewBuilder
     var body: some View {
         let ranked = StudioGitHub.rankedRepos(from: repos)
 
