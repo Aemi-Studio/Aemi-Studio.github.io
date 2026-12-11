@@ -10,7 +10,7 @@ struct HomePage: Page {
     }
 
     @Environment(\.localeIdentifier) private var locale
-    @Environment(\.studioRepos) private var repos
+    @Store(StudioReposStore.self) private var repos
 
     var metadata: PageMetadata {
         let org = SchemaOrganization(
