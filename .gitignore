@@ -10,3 +10,4 @@ dist/
 .build/
 .esperluette/cache/
 .esperluette/og-cache/
+.esperluette/watch-paths.json

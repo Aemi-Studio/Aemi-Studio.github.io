@@ -68,7 +68,7 @@ enum StudioCatalog {
         guard
             let url = Bundle.module.url(forResource: "catalog", withExtension: "json"),
             let data = try? Data(contentsOf: url),
-            let raw = try? JSONDecoder().decode(RawCatalog.self, from: data)
+            let raw = try? AemiJSON.JSONDecoder().decode(RawCatalog.self, from: data)
         else { return Loaded(studioTeam: [], projects: []) }
 
         var peopleMap: [String: Person] = [:]

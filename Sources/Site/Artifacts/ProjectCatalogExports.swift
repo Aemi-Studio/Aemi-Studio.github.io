@@ -74,11 +74,12 @@ enum ProjectCatalogExports {
                 }
         )
 
-        let encoder = JSONEncoder()
-        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        var encoder = AemiJSON.JSONEncoder()
+        encoder.options.prettyPrinted = true
+        encoder.options.keyOrder = .sorted
         let apiDir = URL(fileURLWithPath: outputDirectory).appendingPathComponent("api")
         try FileManager.default.createDirectory(at: apiDir, withIntermediateDirectories: true)
-        try encoder.encode(doc).write(to: apiDir.appendingPathComponent("projects.json"), options: .atomic)
+        try Data(encoder.encodeToBytes(doc)).write(to: apiDir.appendingPathComponent("projects.json"), options: .atomic)
 
         let keyURL = URL(fileURLWithPath: outputDirectory).appendingPathComponent("\(indexNowKey).txt")
         try Data("\(indexNowKey)\n".utf8).write(to: keyURL, options: .atomic)
@@ -120,46 +121,76 @@ enum ProjectCatalogExports {
         ]
     }
 
+    private struct SchemaOrganization: Encodable {
+        let type = "Organization"
+        let name = "Aemi Studio"
+        let url = "https://aemi.studio"
+        enum CodingKeys: String, CodingKey {
+            case type = "@type"
+            case name, url
+        }
+    }
+
+    private struct SchemaCode: Encodable {
+        let type = "SoftwareSourceCode"
+        let name: String
+        let description: String?
+        let codeRepository: String
+        let url: String?
+        let programmingLanguage: String?
+        let dateModified: String
+        let author = SchemaOrganization()
+        enum CodingKeys: String, CodingKey {
+            case type = "@type"
+            case name, description, codeRepository, url, programmingLanguage, dateModified, author
+        }
+    }
+
+    private struct SchemaListItem: Encodable {
+        let type = "ListItem"
+        let position: Int
+        let item: SchemaCode
+        enum CodingKeys: String, CodingKey {
+            case type = "@type"
+            case position, item
+        }
+    }
+
+    private struct SchemaItemList: Encodable {
+        let context = "https://schema.org"
+        let type = "ItemList"
+        let name = "Aemi Studio Open-Source Repositories"
+        let numberOfItems: Int
+        let itemListElement: [SchemaListItem]
+        enum CodingKeys: String, CodingKey {
+            case context = "@context"
+            case type = "@type"
+            case name, numberOfItems, itemListElement
+        }
+    }
+
     static func catalogJSONLD(repos: [String: StudioGitHubRepo]) -> String? {
         let ranked = StudioGitHub.rankedRepos(from: repos)
         guard !ranked.isEmpty else { return nil }
-        let org: [String: Any] = [
-            "@type": "Organization",
-            "name": "Aemi Studio",
-            "url": "https://aemi.studio"
-        ]
-        let items: [[String: Any]] = ranked.enumerated()
+        let items = ranked.enumerated()
             .map { idx, entry in
-                var code: [String: Any] = [
-                    "@type": "SoftwareSourceCode",
-                    "name": entry.repo.name,
-                    "codeRepository": entry.repo.githubURL,
-                    "dateModified": entry.repo.pushed,
-                    "author": org
-                ]
-                if !entry.repo.description.isEmpty { code["description"] = entry.repo.description }
-                if let home = entry.repo.homepage { code["url"] = home }
-                if let lang = entry.repo.primaryLanguage { code["programmingLanguage"] = lang }
-                return [
-                    "@type": "ListItem",
-                    "position": idx + 1,
-                    "item": code
-                ]
+                SchemaListItem(
+                    position: idx + 1,
+                    item: SchemaCode(
+                        name: entry.repo.name,
+                        description: entry.repo.description.isEmpty ? nil : entry.repo.description,
+                        codeRepository: entry.repo.githubURL,
+                        url: entry.repo.homepage,
+                        programmingLanguage: entry.repo.primaryLanguage,
+                        dateModified: entry.repo.pushed
+                    )
+                )
             }
-        let doc: [String: Any] = [
-            "@context": "https://schema.org",
-            "@type": "ItemList",
-            "name": "Aemi Studio Open-Source Repositories",
-            "numberOfItems": items.count,
-            "itemListElement": items
-        ]
-        guard
-            let data = try? JSONSerialization.data(
-                withJSONObject: doc,
-                options: [.sortedKeys, .withoutEscapingSlashes]
-            ),
-            let json = String(data: data, encoding: .utf8)
-        else { return nil }
-        return json.replacingOccurrences(of: "</", with: "<\\/")
+        let doc = SchemaItemList(numberOfItems: items.count, itemListElement: items)
+        var encoder = AemiJSON.JSONEncoder()
+        encoder.options.keyOrder = .sorted
+        encoder.options.escapeHTMLUnsafe = true
+        guard let bytes = try? encoder.encodeToBytes(doc) else { return nil }
+        return String(decoding: bytes, as: UTF8.self)
     }
 }
