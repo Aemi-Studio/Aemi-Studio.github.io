@@ -6,15 +6,11 @@ struct AemiStudioSite: Site {
         SiteConfiguration(
             title: "Aemi Studio",
             summary: "Small, native iOS, iPadOS, and macOS apps crafted with Swift and SwiftUI.",
-            host: "aemi.studio",
+            host: StudioURLs.host,
             locales: [.english, .french],
             styleSheet: StudioTheme.styleSheet
         ) {
             $0.aliasGenerators.append(.stripPrefix("/lab"))
-            $0.additionalKnownPaths = [
-                "/api/projects.json",
-                "/\(ProjectCatalogExports.indexNowKey).txt"
-            ]
             $0.agentDiscovery = StudioAgentDiscovery.config
             $0.features.optimizeSVGs = true
         }
@@ -47,7 +43,7 @@ struct AemiStudioSite: Site {
         let repos = context.store(StudioReposStore.self)
         SiteArtifact.mergeDirectory(source: ".well-known", destination: ".well-known")
         SiteArtifact.openGraph(StudioOpenGraph.cards(in: context))
-        SiteArtifact.custom { ctx in
+        SiteArtifact.customOutput(paths: [StudioURLs.apiProjectsPath, StudioURLs.indexNowPath]) { ctx in
             try ProjectCatalogExports.writeArtifacts(repos: repos, outputDirectory: ctx.outputDirectory)
         }
     }

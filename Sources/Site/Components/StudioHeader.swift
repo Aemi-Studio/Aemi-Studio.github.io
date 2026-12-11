@@ -18,7 +18,7 @@ struct StudioHeader: View {
                 SiteNavLink(to: OpenSourcePage.self) { Text(.navOss) }
                 SiteNavLink(to: PrivacyPage.self) { Text(.navPrivacy) }
             }
-            .ariaLabel("Site")
+            .ariaLabel(.localized(.a11ySiteNavigation))
         }
     }
 }

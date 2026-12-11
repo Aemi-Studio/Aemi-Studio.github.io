@@ -2,6 +2,7 @@ internal import Esperluette
 
 struct ProjectPage: DynamicPage {
     @Environment(\.localeIdentifier) private var locale
+    @Environment(\.route) private var routeContext
     let project: StudioProject
 
     var route: StudioProject { project }
@@ -11,13 +12,13 @@ struct ProjectPage: DynamicPage {
         let app = SchemaSoftwareApplication(
             name: project.name,
             description: project.subtitle.text(for: locale),
-            url: "https://aemi.studio\(project.path(for: locale))",
-            author: .organization(name: "Aemi Studio", url: "https://aemi.studio")
+            url: routeContext.canonicalURL,
+            author: .organization(name: "Aemi Studio", url: routeContext.siteBaseURL)
         )
         return PageMetadata(
             title: "\(project.name) · Aemi Studio",
             description: project.subtitle.text(for: locale),
-            openGraphImage: "https://aemi.studio/assets/og/\(project.slug)-\(locale.languageCode).png",
+            openGraphImage: StudioURLs.openGraphImage(project.slug, locale: locale),
             jsonLD: [JSONLDEncoder.encode(app)]
         )
     }

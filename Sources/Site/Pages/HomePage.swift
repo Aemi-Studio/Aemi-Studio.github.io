@@ -10,15 +10,16 @@ struct HomePage: Page {
     }
 
     @Environment(\.localeIdentifier) private var locale
+    @Environment(\.route) private var route
     @Store(StudioReposStore.self) private var repos
 
     var metadata: PageMetadata {
         let org = SchemaOrganization(
             name: "Aemi Studio",
-            url: "https://aemi.studio",
-            email: "mailto:public@aemi.studio",
-            sameAs: ["https://github.com/Aemi-Studio", "https://gcqd.fr", "https://apple-docs.everest.mt"],
-            founder: .person(name: "Guillaume Coquard", url: "https://gcqd.fr")
+            url: route.siteBaseURL,
+            email: StudioURLs.contactEmail,
+            sameAs: [StudioURLs.githubOrg, StudioURLs.gcqd, StudioURLs.appleDocs],
+            founder: .person(name: "Guillaume Coquard", url: StudioURLs.gcqd)
         )
         var ld = [JSONLDEncoder.encode(org)]
         if let catalogLD = ProjectCatalogExports.catalogJSONLD(repos: repos) {
@@ -26,8 +27,8 @@ struct HomePage: Page {
         }
         return PageMetadata(
             title: "Aemi Studio",
-            description: L10n.string(.metaHomeDescription, locale: locale),
-            openGraphImage: "https://aemi.studio/assets/og/home-\(locale.languageCode).png",
+            description: .localized(.metaHomeDescription),
+            openGraphImage: StudioURLs.openGraphImage("home", locale: locale),
             jsonLD: ld
         )
     }

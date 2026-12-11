@@ -2,134 +2,6 @@
   "sourceLanguage": "en",
   "version": "1.1",
   "strings": {
-    "nav.apps": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apps"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apps"
-          }
-        }
-      }
-    },
-    "nav.lab": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lab"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lab"
-          }
-        }
-      }
-    },
-    "nav.privacy": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Privacy"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Confidentialité"
-          }
-        }
-      }
-    },
-    "nav.privacy_policy": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Privacy policy"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Politique de confidentialité"
-          }
-        }
-      }
-    },
-    "nav.oss": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Source"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Open Source"
-          }
-        }
-      }
-    },
-    "sec.team": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Team"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Équipe"
-          }
-        }
-      }
-    },
-    "sec.earlier": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Earlier contributors"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Contributeurs initiaux"
-          }
-        }
-      }
-    },
-    "sec.contributors": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Contributors"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Contributeurs"
-          }
-        }
-      }
-    },
     "a11y.screenshots": {
       "localizations": {
         "en": {
@@ -146,178 +18,18 @@
         }
       }
     },
-    "meta.home_description": {
+    "a11y.site_navigation": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Independent Apple-platform studio crafting thoughtful apps for iPhone, iPad, and Mac — Cami, Nad, Stations, and open-source Swift tools."
+            "value": "Site"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Studio indépendant dédié aux plateformes Apple créant des apps soignées pour iPhone, iPad et Mac — Cami, Nad, Stations et outils Swift."
-          }
-        }
-      }
-    },
-    "meta.privacy_title": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Privacy · Aemi Studio"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Confidentialité · Aemi Studio"
-          }
-        }
-      }
-    },
-    "studio.about": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apps for iPhone, iPad and Mac."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apps pour iPhone, iPad et Mac."
-          }
-        }
-      }
-    },
-    "studio.in_progress": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "More in progress."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "D’autres en cours."
-          }
-        }
-      }
-    },
-    "studio.partner_prefix": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "In partnership with "
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En partenariat avec "
-          }
-        }
-      }
-    },
-    "studio.academy_prefix": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Made at the "
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réalisé à l’"
-          }
-        }
-      }
-    },
-    "studio.academy_prefix_plural": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Made at the "
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réalisés à l’"
-          }
-        }
-      }
-    },
-    "studio.academy_suffix": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": " in Naples."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": " à Naples."
-          }
-        }
-      }
-    },
-    "studio.privacy_statement": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Our apps don’t store, sell or share any of our users’ data."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nos apps ne stockent, ne vendent ni ne partagent aucune donnée de leurs utilisateurs."
-          }
-        }
-      }
-    },
-    "studio.soon": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Soon"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bientôt"
-          }
-        }
-      }
-    },
-    "studio.soon_note": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eventually."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un jour."
+            "value": "Site"
           }
         }
       }
@@ -370,98 +82,50 @@
         }
       }
     },
-    "privacy.applies.label": {
+    "meta.home_description": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Applies to"
+            "value": "Independent Apple-platform studio crafting thoughtful apps for iPhone, iPad, and Mac — Cami, Nad, Stations, and open-source Swift tools."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Concerne"
+            "value": "Studio indépendant dédié aux plateformes Apple créant des apps soignées pour iPhone, iPad et Mac — Cami, Nad, Stations et outils Swift."
           }
         }
       }
     },
-    "privacy.applies.value": {
+    "meta.not_found_description": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cami Calendar, Nad, Stations, Pasitea and Bilbary, on iOS, iPadOS and macOS."
+            "value": "Page not found."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cami Calendar, Nad, Stations, Pasitea et Bilbary, sur iOS, iPadOS et macOS."
+            "value": "Page introuvable."
           }
         }
       }
     },
-    "privacy.site.label": {
+    "meta.not_found_title": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "This site"
+            "value": "404 · Aemi Studio"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce site"
-          }
-        }
-      }
-    },
-    "privacy.site.value": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No cookies, no analytics, no third-party requests."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun cookie, aucun outil de mesure d’audience, aucune requête tierce."
-          }
-        }
-      }
-    },
-    "privacy.questions.label": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Questions"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Questions"
-          }
-        }
-      }
-    },
-    "og.privacy_subtitle": {
-      "localizations": {
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No tracking, no analytics, no cookies, no data sold."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucun suivi, aucune mesure d’audience, aucun cookie, aucune donnée revendue."
+            "value": "404 · Aemi Studio"
           }
         }
       }
@@ -482,66 +146,178 @@
         }
       }
     },
-    "oss.lede": {
+    "meta.oss_title": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Public Swift packages, open-source apps, and shared developer infrastructure."
+            "value": "Open Source · Aemi Studio"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Packages Swift publics, apps open source et outils partagés."
+            "value": "Open Source · Aemi Studio"
           }
         }
       }
     },
-    "oss.github_org": {
+    "meta.privacy_title": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub organization"
+            "value": "Privacy · Aemi Studio"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Organisation GitHub"
+            "value": "Confidentialité · Aemi Studio"
           }
         }
       }
     },
-    "oss.github_desc": {
+    "nav.apps": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Browse all Aemi Studio repositories, releases, and Swift packages directly on GitHub."
+            "value": "Apps"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Parcourir tous les dépôts, versions et packages Swift d’Aemi Studio sur GitHub."
+            "value": "Apps"
           }
         }
       }
     },
-    "oss.live_service": {
+    "nav.back": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Live service"
+            "value": "Back"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Service en ligne"
+            "value": "Retour"
+          }
+        }
+      }
+    },
+    "nav.lab": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lab"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lab"
+          }
+        }
+      }
+    },
+    "nav.oss": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Source"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Source"
+          }
+        }
+      }
+    },
+    "nav.privacy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confidentialité"
+          }
+        }
+      }
+    },
+    "nav.privacy_policy": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politique de confidentialité"
+          }
+        }
+      }
+    },
+    "not_found.lede": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This page could not be found."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette page est introuvable."
+          }
+        }
+      }
+    },
+    "og.oss_subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open-source Swift packages, apps, and developer tools."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Packages Swift, apps et outils open source."
+          }
+        }
+      }
+    },
+    "og.privacy_subtitle": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tracking, no analytics, no cookies, no data sold."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun suivi, aucune mesure d’audience, aucun cookie, aucune donnée revendue."
           }
         }
       }
@@ -578,34 +354,66 @@
         }
       }
     },
-    "og.oss_subtitle": {
+    "oss.github_desc": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Open-source Swift packages, apps, and developer tools."
+            "value": "Browse all Aemi Studio repositories, releases, and Swift packages directly on GitHub."
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Packages Swift, apps et outils open source."
+            "value": "Parcourir tous les dépôts, versions et packages Swift d’Aemi Studio sur GitHub."
           }
         }
       }
     },
-    "nav.back": {
+    "oss.github_org": {
       "localizations": {
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Back"
+            "value": "GitHub organization"
           }
         },
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Retour"
+            "value": "Organisation GitHub"
+          }
+        }
+      }
+    },
+    "oss.lede": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public Swift packages, open-source apps, and shared developer infrastructure."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Packages Swift publics, apps open source et outils partagés."
+          }
+        }
+      }
+    },
+    "oss.live_service": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Live service"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Service en ligne"
           }
         }
       }
@@ -646,6 +454,278 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "privacy.applies.label": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applies to"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concerne"
+          }
+        }
+      }
+    },
+    "privacy.applies.value": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cami Calendar, Nad, Stations, Pasitea and Bilbary, on iOS, iPadOS and macOS."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cami Calendar, Nad, Stations, Pasitea et Bilbary, sur iOS, iPadOS et macOS."
+          }
+        }
+      }
+    },
+    "privacy.questions.label": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questions"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Questions"
+          }
+        }
+      }
+    },
+    "privacy.site.label": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This site"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce site"
+          }
+        }
+      }
+    },
+    "privacy.site.value": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No cookies, no analytics, no third-party requests."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun cookie, aucun outil de mesure d’audience, aucune requête tierce."
+          }
+        }
+      }
+    },
+    "sec.contributors": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contributors"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contributeurs"
+          }
+        }
+      }
+    },
+    "sec.earlier": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Earlier contributors"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Contributeurs initiaux"
+          }
+        }
+      }
+    },
+    "sec.team": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Team"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Équipe"
+          }
+        }
+      }
+    },
+    "studio.about": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps for iPhone, iPad and Mac."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps pour iPhone, iPad et Mac."
+          }
+        }
+      }
+    },
+    "studio.academy_prefix": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made at the "
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réalisé à l’"
+          }
+        }
+      }
+    },
+    "studio.academy_prefix_plural": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Made at the "
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réalisés à l’"
+          }
+        }
+      }
+    },
+    "studio.academy_suffix": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " in Naples."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": " à Naples."
+          }
+        }
+      }
+    },
+    "studio.in_progress": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "More in progress."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "D’autres en cours."
+          }
+        }
+      }
+    },
+    "studio.partner_prefix": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In partnership with "
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En partenariat avec "
+          }
+        }
+      }
+    },
+    "studio.privacy_statement": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Our apps don’t store, sell or share any of our users’ data."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nos apps ne stockent, ne vendent ni ne partagent aucune donnée de leurs utilisateurs."
+          }
+        }
+      }
+    },
+    "studio.soon": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Soon"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bientôt"
+          }
+        }
+      }
+    },
+    "studio.soon_note": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eventually."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un jour."
           }
         }
       }

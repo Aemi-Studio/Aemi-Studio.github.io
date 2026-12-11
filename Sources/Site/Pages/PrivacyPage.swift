@@ -6,9 +6,9 @@ struct PrivacyPage {
 
     var metadata: PageMetadata {
         PageMetadata(
-            title: L10n.string(.metaPrivacyTitle, locale: locale),
-            description: L10n.string(.studioPrivacyStatement, locale: locale),
-            openGraphImage: "https://aemi.studio/assets/og/privacy-\(locale.languageCode).png"
+            title: .metaPrivacyTitle,
+            description: .studioPrivacyStatement,
+            openGraphImage: StudioURLs.openGraphImage("privacy", locale: locale)
         )
     }
 

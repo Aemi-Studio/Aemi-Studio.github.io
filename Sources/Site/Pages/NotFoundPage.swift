@@ -2,6 +2,8 @@ internal import Esperluette
 
 @Page(error: .notFound)
 struct NotFoundPage: Page {
+    @Environment(\.route) private var route
+
     private static let routes: [NotFoundRouteItem] =
         [
             .page(HomePage.self),
@@ -11,9 +13,9 @@ struct NotFoundPage: Page {
 
     var metadata: PageMetadata {
         PageMetadata(
-            title: "404 · Aemi Studio",
-            description: "Page not found.",
-            scripts: [NotFoundPlayground.script(host: "aemi.studio", routes: Self.routes)]
+            title: .metaNotFoundTitle,
+            description: .metaNotFoundDescription,
+            scripts: [NotFoundPlayground.script(host: route.siteHost, routes: Self.routes)]
         )
     }
 
@@ -22,8 +24,8 @@ struct NotFoundPage: Page {
             StudioHeader()
         } content: {
             h1("404")
-            p("This page could not be found.").class(StudioClasses.lede)
-            NotFoundPlayground(host: "aemi.studio", routes: Self.routes)
+            p { Text(.notFoundLede) }.class(StudioClasses.lede)
+            NotFoundPlayground(host: route.siteHost, routes: Self.routes)
             StudioFooter()
         }
     }

@@ -12,9 +12,9 @@ struct OpenSourcePage: Page {
             ld.append(catalogLD)
         }
         return PageMetadata(
-            title: "\(L10n.string(.navOss, locale: locale)) · Aemi Studio",
-            description: L10n.string(.metaOssDescription, locale: locale),
-            openGraphImage: "https://aemi.studio/assets/og/open-source-\(locale.languageCode).png",
+            title: .metaOssTitle,
+            description: .metaOssDescription,
+            openGraphImage: StudioURLs.openGraphImage("open-source", locale: locale),
             jsonLD: ld
         )
     }
