@@ -32,15 +32,6 @@ enum StudioGitHub {
         "aemiswift", "aemiutilities", "aemiui", "aemiglass"
     ]
 
-    static func loadSnapshot(root: String) -> [String: StudioGitHubRepo] {
-        let url = URL(fileURLWithPath: root).appendingPathComponent("_data/github.json")
-        guard
-            let data = try? Data(contentsOf: url),
-            let decoded = try? JSONDecoder().decode([String: StudioGitHubRepo].self, from: data)
-        else { return [:] }
-        return decoded
-    }
-
     /// Deterministically ranks all public `Aemi-Studio` repositories by recency × stars × recent activity.
     static func rankedRepos(from repos: [String: StudioGitHubRepo]) -> [(key: String, repo: StudioGitHubRepo)] {
         let candidates = repos.compactMap { key, repo -> (key: String, repo: StudioGitHubRepo, pushedDate: Date)? in

@@ -1,5 +1,4 @@
 internal import Esperluette
-internal import Foundation
 
 @main
 struct AemiStudioSite: Site {
@@ -16,9 +15,6 @@ struct AemiStudioSite: Site {
                 "/api/projects.json",
                 "/\(ProjectCatalogExports.indexNowKey).txt"
             ]
-            $0.additionalLLMsSections = ProjectCatalogExports.llmsSections(
-                repos: StudioGitHub.loadSnapshot(root: FileManager.default.currentDirectoryPath)
-            )
             $0.agentDiscovery = StudioAgentDiscovery.config
             $0.features.optimizeSVGs = true
         }
@@ -27,6 +23,12 @@ struct AemiStudioSite: Site {
     @SiteStoreBuilder
     var stores: [SiteStoreRegistration] {
         StudioReposStore.self
+    }
+
+    func configureBuild(_ configuration: inout SiteConfiguration, in context: SiteBuildContext) throws {
+        configuration.additionalLLMsSections = ProjectCatalogExports.llmsSections(
+            repos: context.store(StudioReposStore.self)
+        )
     }
 
     @SiteRouteBuilder
