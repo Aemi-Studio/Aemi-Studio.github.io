@@ -16,7 +16,7 @@ struct AemiStudioSite: Site {
         }
     }
 
-    @SiteStoreBuilder
+    @Stores
     var stores: [SiteStoreRegistration] {
         StudioReposStore.self
     }
@@ -27,7 +27,7 @@ struct AemiStudioSite: Site {
         )
     }
 
-    @SiteRouteBuilder
+    @Routes
     func routes(in _: SiteBuildContext) throws -> [SitePageEntry] {
         HomePage()
         OpenSourcePage()
@@ -38,7 +38,7 @@ struct AemiStudioSite: Site {
         NotFoundPage()
     }
 
-    @SiteArtifactBuilder
+    @Artifacts
     func artifacts(in context: SiteBuildContext) throws -> [SiteArtifact] {
         let repos = context.store(StudioReposStore.self)
         SiteArtifact.mergeDirectory(source: ".well-known", destination: ".well-known")
