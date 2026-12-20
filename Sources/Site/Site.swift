@@ -10,6 +10,7 @@ struct AemiStudioSite: Site {
             locales: [.english, .french],
             styleSheet: StudioTheme.styleSheet
         ) {
+            $0.urlStyle = .trailingSlash
             $0.aliasGenerators.append(.stripPrefix("/lab"))
             $0.agentDiscovery = StudioAgentDiscovery.config
             $0.features.optimizeSVGs = true
