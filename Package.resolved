@@ -1,5 +1,5 @@
 {
-  "originHash" : "94e52f4a2e63fb0cd8140575727a7629bf7117a071660a9269bd32836af6bb5c",
+  "originHash" : "7198880aafb3a5160376dfc578b65ee460ee7246c07a5d4f660f7d430e83e716",
   "pins" : [
     {
       "identity" : "aemi",
@@ -42,8 +42,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/AemiHTTP.git",
       "state" : {
-        "revision" : "5eed73ac01c70f2d84c3f0c799c42d7906d22f76",
-        "version" : "0.1.20"
+        "revision" : "519a35df491e99d21c645202618c391711c27aca",
+        "version" : "0.1.21"
       }
     },
     {
@@ -114,8 +114,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/g-cqd/Esperluette.git",
       "state" : {
-        "revision" : "8551048e9b869484084bea423292ae490e9e4125",
-        "version" : "0.13.0"
+        "revision" : "b7ad33ec31cb4afe6c6741e48217b5bf219b351b",
+        "version" : "0.14.0"
       }
     },
     {
